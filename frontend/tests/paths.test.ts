@@ -40,4 +40,10 @@ describe('API paths match docs/api.md', () => {
       expect(apiDoc).toContain(`/api${path}`);
     }
   });
+
+  it('documents every dashboard endpoint', () => {
+    for (const path of Object.values(API_PATHS.dashboard)) {
+      expect(apiDoc).toContain(`/api${path}`);
+    }
+  });
 });

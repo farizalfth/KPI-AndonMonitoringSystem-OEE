@@ -36,6 +36,12 @@ const routes: RouteRecordRaw[] = [
         redirect: { name: 'dashboard' },
       },
       {
+        path: 'performance',
+        name: 'performance',
+        component: () => import('@/modules/analytics/views/PerformanceView.vue'),
+        meta: { title: 'Production Performance', permissions: ['andon:view'] },
+      },
+      {
         path: 'masterdata/users',
         name: 'masterdata.users',
         component: () => import('@/modules/masterdata/views/UsersView.vue'),
@@ -104,7 +110,7 @@ const routes: RouteRecordRaw[] = [
       {
         path: 'andon',
         name: 'andon',
-        component: () => import('@/modules/andon/views/AndonEventsView.vue'),
+        component: () => import('@/modules/andon/views/AndonBoardView.vue'),
         meta: {
           title: 'Andon Monitoring',
           permissions: ['andon:view'],
@@ -113,7 +119,7 @@ const routes: RouteRecordRaw[] = [
       {
         path: 'analytics',
         name: 'analytics',
-        component: () => import('@/modules/analytics/views/KpiSnapshotsView.vue'),
+        component: () => import('@/modules/analytics/views/AnalyticsView.vue'),
         meta: {
           title: 'Production Analytics',
           permissions: ['analytics:view'],
@@ -144,7 +150,7 @@ export const router = createRouter({
 router.beforeEach(async (to) => {
   const auth = useAuthStore();
 
-  if (!auth.initialised) await auth.restore();
+  await auth.ensureInitialised();
 
   if (to.meta.public) {
     if (to.name === 'login' && auth.isAuthenticated) return { name: 'dashboard' };

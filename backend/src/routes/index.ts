@@ -9,6 +9,7 @@ import { authenticate } from '../middleware/auth';
 import { requirePermission } from '../middleware/rbac';
 import { authRouter } from '../modules/auth/auth.routes';
 import { masterdataRouter } from '../modules/masterdata/masterdata.routes';
+import { reportingRouter } from '../modules/reporting/reporting.routes';
 
 /**
  * Main API router — **coordinated file** (see docs/collaboration.md).
@@ -54,6 +55,7 @@ apiRouter.get(
 
 apiRouter.use('/auth', authRouter);
 apiRouter.use(masterdataRouter);
+apiRouter.use(reportingRouter);
 
 /**
  * Temporary placeholder so member 3 can see the intended contract without any

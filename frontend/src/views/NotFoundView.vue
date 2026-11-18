@@ -5,11 +5,11 @@ const router = useRouter();
 </script>
 
 <template>
-  <div class="flex min-h-screen items-center justify-center bg-slate-900 px-4">
+  <div class="flex min-h-screen items-center justify-center px-4" style="background: var(--bg)">
     <div class="card max-w-md p-6 text-center">
-      <p class="text-3xl font-bold text-slate-300">404</p>
-      <h2 class="mt-2 text-lg font-semibold text-slate-800">Page not found</h2>
-      <p class="mt-2 text-sm text-slate-600">The page you requested does not exist or has been moved.</p>
+      <p class="text-muted text-3xl font-bold">404</p>
+      <h2 class="text-body mt-2 text-lg font-semibold">Page not found</h2>
+      <p class="text-muted mt-2 text-sm">The page you requested does not exist or has been moved.</p>
       <button class="btn-primary mt-6" type="button" @click="router.push('/')">Go home</button>
     </div>
   </div>

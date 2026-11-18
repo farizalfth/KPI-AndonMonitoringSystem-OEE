@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { PaginationMeta } from '@andon/shared';
+import { h, isVNode } from 'vue';
 
 import BasePagination from '@/components/ui/BasePagination.vue';
 import type { TableColumn } from '@/components/ui/table';
@@ -25,22 +26,29 @@ const emit = defineEmits<{
   edit: [Record<string, unknown>];
   remove: [Record<string, unknown>];
 }>();
+
+function cellRenderer(column: TableColumn, row: Record<string, unknown>) {
+  return () => {
+    const value = column.cell ? column.cell(row) : (row[column.key] ?? '—');
+    return isVNode(value) ? value : h('span', String(value));
+  };
+}
 </script>
 
 <template>
   <div class="card overflow-hidden">
-    <p v-if="error" class="border-b border-red-200 bg-red-50 px-4 py-2 text-sm text-red-700">
+    <p v-if="error" class="error-surface border-b px-4 py-2 text-sm">
       {{ error }}
     </p>
 
     <div class="overflow-x-auto">
-      <table class="min-w-full divide-y divide-slate-200">
-        <thead class="bg-slate-50">
+      <table class="min-w-full divide-y divide-[color:var(--line)]">
+        <thead class="surface-muted">
           <tr>
             <th
               v-for="column in props.columns"
               :key="column.key"
-              class="px-4 py-2.5 text-xs font-semibold uppercase tracking-wide text-slate-500"
+              class="px-4 py-2.5 text-xs font-semibold uppercase tracking-wide text-muted"
               :class="{
                 'text-right': column.align === 'right',
                 'text-center': column.align === 'center',
@@ -49,24 +57,24 @@ const emit = defineEmits<{
             >
               {{ column.label }}
             </th>
-            <th v-if="canWrite" class="px-4 py-2.5 text-right text-xs font-semibold uppercase tracking-wide text-slate-500">
+            <th v-if="canWrite" class="px-4 py-2.5 text-right text-xs font-semibold uppercase tracking-wide text-muted">
               Actions
             </th>
           </tr>
         </thead>
 
-        <tbody class="divide-y divide-slate-100 bg-white">
+        <tbody class="surface divide-y divide-[color:var(--line)]">
           <tr v-if="loading">
-            <td :colspan="props.columns.length + (canWrite ? 1 : 0)" class="px-4 py-8 text-center text-sm text-slate-500">
+            <td :colspan="props.columns.length + (canWrite ? 1 : 0)" class="px-4 py-8 text-center text-sm text-muted">
               Loading…
             </td>
           </tr>
           <tr v-else-if="rows.length === 0">
-            <td :colspan="props.columns.length + (canWrite ? 1 : 0)" class="px-4 py-8 text-center text-sm text-slate-500">
+            <td :colspan="props.columns.length + (canWrite ? 1 : 0)" class="px-4 py-8 text-center text-sm text-muted">
               {{ emptyText }}
             </td>
           </tr>
-          <tr v-for="row in rows" v-else :key="String(row[rowKey])" class="hover:bg-slate-50">
+          <tr v-for="row in rows" v-else :key="String(row[rowKey])" class="row-hover">
             <td
               v-for="column in props.columns"
               :key="column.key"
@@ -76,8 +84,7 @@ const emit = defineEmits<{
                 'text-center': column.align === 'center',
               }"
             >
-              <component :is="column.cell?.(row)" v-if="column.cell" />
-              <template v-else>{{ row[column.key] ?? '—' }}</template>
+              <component :is="cellRenderer(column, row)" />
             </td>
             <td v-if="canWrite" class="table-cell text-right">
               <button class="btn-secondary px-2 py-1 text-xs" type="button" @click="emit('edit', row)">Edit</button>

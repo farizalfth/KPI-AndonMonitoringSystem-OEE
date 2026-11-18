@@ -17,11 +17,11 @@ withDefaults(
   <label class="block">
     <span class="field-label">
       {{ label }}
-      <span v-if="required" class="text-red-600">*</span>
+      <span v-if="required" class="text-danger">*</span>
     </span>
     <select
       class="field-input"
-      :class="error ? 'border-red-400' : ''"
+      :class="error ? 'is-error' : ''"
       :disabled="disabled"
       v-bind="$attrs"
     >
@@ -35,7 +35,7 @@ withDefaults(
         {{ option.label }}
       </option>
     </select>
-    <span v-if="error" class="mt-1 block text-xs text-red-600">{{ error }}</span>
-    <span v-else-if="hint" class="mt-1 block text-xs text-slate-500">{{ hint }}</span>
+    <span v-if="error" class="text-danger mt-1 block text-xs">{{ error }}</span>
+    <span v-else-if="hint" class="text-muted mt-1 block text-xs">{{ hint }}</span>
   </label>
 </template>

@@ -7,6 +7,7 @@ export * from './types/workorder.js';
 export * from './types/production.js';
 export * from './types/oee.js';
 export * from './types/analytics.js';
+export * from './types/dashboard.js';
 export * from './types/realtime.js';
 
 /** Semantic version of the shared API contract. Bump on breaking changes. */

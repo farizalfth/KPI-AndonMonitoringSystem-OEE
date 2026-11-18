@@ -12,6 +12,14 @@ export const API_PATHS = {
     me: '/auth/me',
     logout: '/auth/logout',
   },
+  dashboard: {
+    home: '/dashboard/home',
+    performance: '/dashboard/performance',
+    andon: '/dashboard/andon',
+    oeeLive: '/oee/live',
+    analytics: '/analytics/dashboard',
+  },
+
   masterdata: {
     users: '/users',
     roles: '/roles',

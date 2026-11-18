@@ -27,6 +27,7 @@
     "db:schema": "node scripts/db.mjs schema",
     "db:server": "node scripts/pglite-server.mjs",
     "db:seed": "node scripts/db.mjs seed",
+    "db:demo": "node scripts/seed-demo-production.mjs",
     "db:reset": "node scripts/db.mjs reset",
     "db:status": "node scripts/db.mjs status",
     "format": "prettier --write \"**/*.{ts,vue,json,md}\"",

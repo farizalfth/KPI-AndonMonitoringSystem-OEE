@@ -289,7 +289,49 @@ All numbers are aggregated from `production_logs` / `downtime_logs` /
 
 ---
 
-## 8. Realtime & MQTT contracts
+## 8. Reference dashboards — `backend/src/modules/reporting`
+
+Endpoints yang dipakai layar Overview per role, Production Performance, Andon
+Monitoring dan Production Analytics. Semua angka diagregasi langsung dari tabel
+produksi, bukan nilai hard coded.
+
+Semua endpoint memakai filter opsional yang sama:
+
+| Query param | Tipe       | Keterangan                          |
+| ----------- | ---------- | ----------------------------------- |
+| `dateFrom`  | `YYYY-MM-DD` | Awal rentang (inklusif)           |
+| `dateTo`    | `YYYY-MM-DD` | Akhir rentang (inklusif)          |
+| `machineId` | `uuid`     | Batasi satu mesin                   |
+| `shiftId`   | `uuid`     | Batasi satu shift                   |
+| `itemId`    | `uuid`     | Batasi satu part/item               |
+
+| Method | Path                        | Permission       | Returns                                                                 |
+| ------ | --------------------------- | ---------------- | ----------------------------------------------------------------------- |
+| `GET`  | `/api/dashboard/home`       | `andon:view`     | `RoleHome` — payload Overview berbeda untuk ADMIN / SUPERVISOR / OPERATOR |
+| `GET`  | `/api/dashboard/performance`| `andon:view`     | `PerformanceDashboard` — KPI, kartu mesin, KPI per jam, top downtime/NG |
+| `GET`  | `/api/dashboard/andon`      | `andon:view`     | `AndonDashboard` — status mesin + sinyal DCS, downtime, event terakhir  |
+| `GET`  | `/api/oee/live`             | `andon:view`     | `MachinePerformanceCard[]` — snapshot OEE mesin                         |
+| `GET`  | `/api/analytics/dashboard`  | `analytics:view` | `AnalyticsDashboard` — KPI, tren, produktivitas, pareto, downtime      |
+
+`/api/dashboard/home` mengembalikan `generatedAt` dan bentuk `RoleHome`
+sesuai `roleCode` pengguna: `ADMIN` mendapat ringkasan pengguna/role + KPI,
+`SUPERVISOR` mendapat KPI, antrean work order, top downtime/defect dan kartu
+mesin, sedangkan `OPERATOR` mendapat output, status mesin, downtime terbuka dan
+event produksi terbaru. Field khusus role lain tidak dikirim ke role yang tidak
+memiliki akses.
+
+Catatan perhitungan:
+
+- `availability = run / planned`, `performance` = rata-rata performa mesin
+  aktif (memiliki target atau output), `quality = ok / total`.
+- `oee = availability × performance × quality × 100` (dalam persen).
+- Target per jam dihitung dari `ideal_cycle_time` work order dan jumlah mesin
+  aktif; efisiensi = `output per jam per hari / target per jam`.
+- `downtime` dengan `reason_type = 'PLANNED'` tidak dihitung sebagai loss.
+
+---
+
+## 9. Realtime & MQTT contracts
 
 ### WebSocket (Socket.IO) — member 3
 
@@ -338,7 +380,7 @@ identical WebSocket broadcast regardless of its origin (`source` column records
 
 ---
 
-## 9. Health
+## 10. Health
 
 | Method | Path                | Description                                                   |
 | ------ | ------------------- | ------------------------------------------------------------- |

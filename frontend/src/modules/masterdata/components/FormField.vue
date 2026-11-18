@@ -48,21 +48,21 @@ const span = computed(() => (props.field.colSpan === 2 || props.field.type === '
 
 <template>
   <label v-if="props.field.type === 'checkbox'" class="flex items-center gap-2 sm:col-span-2">
-    <input v-model="value" type="checkbox" class="h-4 w-4 rounded border-slate-300" :disabled="props.disabled" />
-    <span class="text-sm text-slate-700">{{ props.field.label }}</span>
-    <span v-if="props.error" class="text-xs text-red-600">{{ props.error }}</span>
+    <input v-model="value" type="checkbox" class="border-soft h-4 w-4 rounded" :disabled="props.disabled" />
+    <span class="text-body text-sm">{{ props.field.label }}</span>
+    <span v-if="props.error" class="text-danger text-xs">{{ props.error }}</span>
   </label>
 
   <div v-else class="block" :class="span">
     <span class="field-label">
       {{ props.field.label }}
-      <span v-if="props.field.required" class="text-red-600">*</span>
+      <span v-if="props.field.required" class="text-danger">*</span>
     </span>
 
     <select
       v-if="props.field.type === 'select'"
       class="field-input"
-      :class="props.error ? 'border-red-400' : ''"
+      :class="props.error ? 'is-error' : ''"
       :value="String(props.modelValue ?? '')"
       :disabled="props.disabled"
       @change="onSelect"
@@ -75,7 +75,7 @@ const span = computed(() => (props.field.colSpan === 2 || props.field.type === '
       v-else-if="props.field.type === 'textarea'"
       class="field-input"
       rows="3"
-      :class="props.error ? 'border-red-400' : ''"
+      :class="props.error ? 'is-error' : ''"
       :placeholder="props.field.placeholder"
       :disabled="props.disabled"
       :value="String(props.modelValue ?? '')"
@@ -85,7 +85,7 @@ const span = computed(() => (props.field.colSpan === 2 || props.field.type === '
     <input
       v-else
       class="field-input"
-      :class="props.error ? 'border-red-400' : ''"
+      :class="props.error ? 'is-error' : ''"
       :type="inputType"
       :step="props.field.step"
       :min="props.field.min"
@@ -96,7 +96,7 @@ const span = computed(() => (props.field.colSpan === 2 || props.field.type === '
       @input="onTextInput"
     />
 
-    <span v-if="props.error" class="mt-1 block text-xs text-red-600">{{ props.error }}</span>
-    <span v-else-if="props.field.hint" class="mt-1 block text-xs text-slate-500">{{ props.field.hint }}</span>
+    <span v-if="props.error" class="text-danger mt-1 block text-xs">{{ props.error }}</span>
+    <span v-else-if="props.field.hint" class="text-muted mt-1 block text-xs">{{ props.field.hint }}</span>
   </div>
 </template>

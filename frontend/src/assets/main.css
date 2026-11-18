@@ -2,11 +2,62 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --bg: #eef2f7;
+  --card: #ffffff;
+  --panel: #f4f7fb;
+  --ink: #0f1b2d;
+  --sub: #5a6b85;
+  --line: #e3e9f1;
+  --accent: #15803d;
+  --good: #137333;
+  --bad: #c00000;
+  --warn: #975a16;
+  --eff: #4472c4;
+  --loss: #ed7d31;
+  --oee: #7c5cd3;
+  --plan: #afc4e8;
+  --tile-yellow: #fcf6cc;
+  --tile-green: #e2f5ec;
+}
+
+:root[data-ui='dark'] {
+  --bg: #0b1320;
+  --card: #121c2b;
+  --panel: #182436;
+  --ink: #e8eef7;
+  --sub: #9bacc4;
+  --line: #26364e;
+  --accent: #22b45a;
+  --good: #4bd18a;
+  --bad: #ff7b72;
+  --warn: #f0bd58;
+  --eff: #7aa5e8;
+  --loss: #f0a06a;
+  --oee: #a990e8;
+  --plan: #3f5a86;
+  --tile-yellow: #3a2f14;
+  --tile-green: #10331f;
+}
+
 @layer base {
   html,
   body,
   #app {
     height: 100%;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Inter, 'Segoe UI', system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+
+  .num {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
   }
 
   :focus-visible {
@@ -16,38 +67,300 @@
 
 @layer components {
   .card {
-    @apply rounded-lg border border-slate-200 bg-white shadow-card;
+    @apply rounded-card border shadow-card;
+    background: var(--card);
+    border-color: var(--line);
+  }
+
+  .panel {
+    @apply rounded-xl;
+    background: var(--panel);
+  }
+
+  .kpi {
+    @apply flex flex-col gap-1 rounded-card border p-4 shadow-card;
+    background: var(--card);
+    border-color: var(--line);
+  }
+
+  .kpi-label {
+    @apply text-[11px] font-semibold uppercase tracking-wider;
+    color: var(--sub);
+  }
+
+  .kpi-value {
+    @apply num text-2xl font-bold leading-none;
+    color: var(--ink);
+  }
+
+  .kpi-foot {
+    @apply text-xs;
+    color: var(--sub);
   }
 
   .field-label {
-    @apply mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-500;
+    @apply mb-1 block text-xs font-semibold uppercase tracking-wide;
+    color: var(--sub);
   }
 
   .field-input {
-    @apply w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800
-      placeholder:text-slate-400 focus:border-brand-500 focus:ring-1 focus:ring-brand-500
-      disabled:cursor-not-allowed disabled:bg-slate-100;
+    @apply w-full rounded-lg border px-3 py-2 text-sm focus:ring-1;
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink);
   }
 
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-md px-3 py-2 text-sm font-medium
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold
       transition-colors disabled:cursor-not-allowed disabled:opacity-60;
   }
 
   .btn-primary {
-    @apply btn bg-brand-600 text-white hover:bg-brand-700;
+    @apply btn text-white;
+    background: var(--accent);
   }
 
   .btn-secondary {
-    @apply btn border border-slate-300 bg-white text-slate-700 hover:bg-slate-50;
+    @apply btn border;
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink);
   }
 
   .btn-danger {
     @apply btn bg-red-600 text-white hover:bg-red-700;
   }
 
+  .btn-sm {
+    @apply px-2 py-1 text-xs;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold;
+  }
+
+  .chip-ok {
+    color: var(--good);
+    background: color-mix(in srgb, var(--good) 12%, transparent);
+  }
+
+  .chip-bad {
+    color: var(--bad);
+    background: color-mix(in srgb, var(--bad) 12%, transparent);
+  }
+
+  .chip-warn {
+    color: var(--warn);
+    background: color-mix(in srgb, var(--warn) 14%, transparent);
+  }
+
+  .chip-mute {
+    color: var(--sub);
+    background: var(--panel);
+  }
+
+  .chip-acc {
+    color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+  }
+
+  .seg {
+    @apply inline-flex rounded-lg border p-0.5;
+    border-color: var(--line);
+    background: var(--panel);
+  }
+
+  .seg button {
+    @apply rounded-md px-3 py-1 text-xs font-semibold transition-colors;
+    color: var(--sub);
+  }
+
+  .seg button.active {
+    background: var(--card);
+    color: var(--accent);
+    box-shadow: 0 1px 3px rgb(15 27 45 / 0.12);
+  }
+
+  .tbl {
+    @apply w-full border-collapse text-left text-sm;
+  }
+
+  .tbl th {
+    @apply whitespace-nowrap px-3 py-2 text-[11px] font-semibold uppercase tracking-wider;
+    color: var(--sub);
+    background: var(--panel);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .tbl td {
+    @apply whitespace-nowrap px-3 py-2;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .tbl tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
   .table-cell {
-    @apply whitespace-nowrap px-4 py-2.5 text-sm text-slate-700;
+    @apply whitespace-nowrap px-4 py-2.5 text-sm;
+    color: var(--ink);
+  }
+
+  .dot {
+    @apply inline-block h-2 w-2 rounded-full;
+  }
+
+  .dot-live {
+    background: var(--good);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--good) 60%, transparent);
+    animation: dot-pulse 1.8s infinite;
+  }
+
+  .tile {
+    @apply rounded-card border p-3 shadow-card;
+    border-color: var(--line);
+    background: var(--card);
+  }
+
+  .tile-running {
+    background: var(--tile-green);
+  }
+
+  .tile-stop {
+    background: color-mix(in srgb, var(--bad) 12%, var(--card));
+  }
+
+  .tile-wait {
+    background: var(--tile-yellow);
+  }
+
+  .tile-dandori {
+    background: color-mix(in srgb, var(--eff) 12%, var(--card));
+  }
+
+  .note {
+    @apply rounded-lg px-3 py-2 text-xs;
+    color: var(--sub);
+    background: var(--panel);
+  }
+
+  .text-body {
+    color: var(--ink);
+  }
+
+  .text-muted {
+    color: var(--sub);
+  }
+
+  .text-danger {
+    color: var(--bad);
+  }
+
+  .text-success {
+    color: var(--good);
+  }
+
+  .text-warn {
+    color: var(--warn);
+  }
+
+  .surface {
+    background: var(--card);
+  }
+
+  .surface-muted {
+    background: var(--panel);
+  }
+
+  .border-soft {
+    border-color: var(--line);
+  }
+
+  .border-danger {
+    border-color: var(--bad);
+  }
+
+  .hover-surface:hover {
+    background: var(--panel);
+  }
+
+  .row-hover:hover {
+    background: var(--panel);
+  }
+
+  .error-surface {
+    color: var(--bad);
+    background: color-mix(in srgb, var(--bad) 10%, var(--card));
+  }
+
+  .field-input.is-error {
+    border-color: var(--bad);
+  }
+
+  .field-input.is-error:focus {
+    box-shadow: 0 0 0 1px var(--bad);
+  }
+
+  .badge-success {
+    color: var(--good);
+    background: color-mix(in srgb, var(--good) 14%, var(--card));
+  }
+
+  .badge-warning {
+    color: var(--warn);
+    background: color-mix(in srgb, var(--warn) 14%, var(--card));
+  }
+
+  .badge-danger {
+    color: var(--bad);
+    background: color-mix(in srgb, var(--bad) 12%, var(--card));
+  }
+
+  .badge-info {
+    color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 12%, var(--card));
+  }
+
+  .badge-neutral {
+    color: var(--sub);
+    background: var(--panel);
+  }
+
+  .status-running {
+    color: var(--card);
+    background: var(--good);
+  }
+
+  .status-idle {
+    color: var(--card);
+    background: var(--sub);
+  }
+
+  .status-down {
+    color: var(--card);
+    background: var(--bad);
+  }
+
+  .status-setup {
+    color: var(--card);
+    background: var(--warn);
+  }
+
+  .status-unknown {
+    color: var(--ink);
+    background: var(--line);
+  }
+}
+
+@keyframes dot-pulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--good) 55%, transparent);
+  }
+  70% {
+    box-shadow: 0 0 0 7px transparent;
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
   }
 }
 
@@ -57,5 +370,5 @@
   inset: 0;
   z-index: 50;
   overflow: auto;
-  background: #0f172a;
+  background: var(--bg);
 }

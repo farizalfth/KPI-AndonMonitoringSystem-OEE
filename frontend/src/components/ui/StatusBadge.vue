@@ -8,15 +8,15 @@ const label = computed(() => (props.status ? props.status.replace('_', ' ') : 'u
 const tone = computed(() => {
   switch (props.status) {
     case 'RUNNING':
-      return 'bg-emerald-500 text-white';
+      return 'status-running';
     case 'IDLE':
-      return 'bg-slate-500 text-white';
+      return 'status-idle';
     case 'DOWN':
-      return 'bg-red-600 text-white';
+      return 'status-down';
     case 'SETUP':
-      return 'bg-amber-500 text-white';
+      return 'status-setup';
     default:
-      return 'bg-slate-300 text-slate-700';
+      return 'status-unknown';
   }
 });
 const known = computed(() => (MACHINE_STATUSES as readonly string[]).includes(String(props.status)));

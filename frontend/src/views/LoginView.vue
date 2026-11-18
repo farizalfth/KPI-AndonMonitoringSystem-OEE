@@ -50,8 +50,8 @@ function useDemoAccount(demoEmail: string): void {
 </script>
 
 <template>
-  <div class="flex min-h-screen items-center justify-center bg-slate-900 px-4 py-10">
-    <div class="w-full max-w-4xl overflow-hidden rounded-xl bg-white shadow-2xl lg:grid lg:grid-cols-2">
+  <div class="flex min-h-screen items-center justify-center px-4 py-10" style="background: var(--bg)">
+    <div class="surface w-full max-w-4xl overflow-hidden rounded-xl shadow-2xl lg:grid lg:grid-cols-2">
       <!-- Brand panel -->
       <div class="hidden bg-slate-800 p-10 text-slate-300 lg:block">
         <div class="flex items-center gap-3">
@@ -80,8 +80,8 @@ function useDemoAccount(demoEmail: string): void {
 
       <!-- Form panel -->
       <div class="p-8 sm:p-10">
-        <h1 class="text-xl font-semibold text-slate-800">Sign in</h1>
-        <p class="mt-1 text-sm text-slate-500">Use your plant account to continue.</p>
+        <h1 class="text-body text-xl font-semibold">Sign in</h1>
+        <p class="text-muted mt-1 text-sm">Use your plant account to continue.</p>
 
         <form class="mt-6 space-y-4" @submit.prevent="submit">
           <div>
@@ -110,7 +110,7 @@ function useDemoAccount(demoEmail: string): void {
                 placeholder="••••••••"
               />
               <button
-                class="absolute right-2 top-1.5 rounded px-2 py-1 text-xs font-medium text-slate-500 hover:bg-slate-100"
+                class="hover-surface text-muted absolute right-2 top-1.5 rounded px-2 py-1 text-xs font-medium"
                 type="button"
                 @click="showPassword = !showPassword"
               >
@@ -119,28 +119,28 @@ function useDemoAccount(demoEmail: string): void {
             </div>
           </div>
 
-          <p v-if="error" class="rounded-md bg-red-50 px-3 py-2 text-sm text-red-700">{{ error }}</p>
+          <p v-if="error" class="error-surface rounded-md px-3 py-2 text-sm">{{ error }}</p>
 
           <button class="btn-primary w-full" type="submit" :disabled="auth.loading">
             {{ auth.loading ? 'Signing in…' : 'Sign in' }}
           </button>
         </form>
 
-        <div class="mt-8 border-t border-slate-200 pt-4">
-          <p class="text-xs font-semibold uppercase tracking-wide text-slate-400">Demo accounts (Password123!)</p>
+        <div class="border-soft mt-8 border-t pt-4">
+          <p class="text-muted text-xs font-semibold uppercase tracking-wide">Demo accounts (Password123!)</p>
           <ul class="mt-2 space-y-1">
             <li v-for="account in DEMO_ACCOUNTS" :key="account.email">
               <button
-                class="flex w-full items-center justify-between rounded px-2 py-1 text-left text-sm text-slate-600 hover:bg-slate-50"
+                class="hover-surface text-muted flex w-full items-center justify-between rounded px-2 py-1 text-left text-sm"
                 type="button"
                 @click="useDemoAccount(account.email)"
               >
                 <span>{{ account.role }}</span>
-                <span class="font-mono text-xs text-slate-400">{{ account.email }}</span>
+                <span class="text-muted font-mono text-xs">{{ account.email }}</span>
               </button>
             </li>
           </ul>
-          <p class="mt-3 text-xs leading-relaxed text-slate-400">
+          <p class="text-muted mt-3 text-xs leading-relaxed">
             Backend unreachable? Any credentials open a local demo session with dummy data stored in this
             browser, so every screen (and its CRUD) still works.
           </p>

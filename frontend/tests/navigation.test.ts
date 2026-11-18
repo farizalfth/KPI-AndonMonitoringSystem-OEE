@@ -33,4 +33,27 @@ describe('navigation', () => {
       }
     }
   });
+
+  it('uses the dev icon set for sidebar entries', () => {
+    const icons = Object.fromEntries(
+      navigation.flatMap((section) => section.items.map((item) => [item.label, item.icon])),
+    );
+
+    expect(icons).toMatchObject({
+      Overview: 'dashboard',
+      'Production Performance': 'monitor',
+      'Production Analytics': 'chart',
+      'Andon Monitoring': 'activity',
+      'Operator Playground': 'play',
+      'Work Order Production': 'clipboard',
+      Users: 'users',
+      Roles: 'shield',
+      Machines: 'factory',
+      'Parts / Items': 'box',
+      Shift: 'clock',
+      Defect: 'bug',
+      Abnormality: 'alert',
+      'Production Setup': 'wrench',
+    });
+  });
 });

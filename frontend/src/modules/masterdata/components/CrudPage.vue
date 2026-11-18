@@ -241,7 +241,7 @@ async function confirmDelete(): Promise<void> {
     <PageHeader :title="props.title" :description="props.description">
       <template #actions>
         <div class="relative">
-          <span class="pointer-events-none absolute left-2.5 top-2.5 text-slate-400">
+          <span class="text-muted pointer-events-none absolute left-2.5 top-2.5">
             <NavIcon name="search" size="h-4 w-4" />
           </span>
           <input
@@ -289,7 +289,7 @@ async function confirmDelete(): Promise<void> {
       </template>
 
       <form class="grid grid-cols-1 gap-4 sm:grid-cols-2" @submit.prevent="save">
-        <p v-if="formError" class="rounded-md bg-red-50 px-3 py-2 text-sm text-red-700 sm:col-span-2">
+        <p v-if="formError" class="error-surface rounded-md px-3 py-2 text-sm sm:col-span-2">
           {{ formError }}
         </p>
 
@@ -313,7 +313,7 @@ async function confirmDelete(): Promise<void> {
       :busy="deletingBusy"
       @close="confirmOpen = false"
     >
-      <p class="text-sm text-slate-600">
+      <p class="text-muted text-sm">
         Delete
         <span class="font-semibold">{{ String(deleting?.[props.columns[0]?.key ?? 'id'] ?? '') }}</span>?
       </p>

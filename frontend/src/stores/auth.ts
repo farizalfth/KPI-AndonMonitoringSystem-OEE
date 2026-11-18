@@ -44,6 +44,7 @@ export const useAuthStore = defineStore('auth', () => {
   const accessToken = ref<string | null>(readAccessToken());
   const loading = ref(false);
   const initialised = ref(false);
+  let initialising: Promise<AuthenticatedUser | null> | null = null;
 
   const isAuthenticated = computed(() => Boolean(accessToken.value && user.value));
   const role = computed(() => user.value?.roleCode ?? null);
@@ -69,6 +70,7 @@ export const useAuthStore = defineStore('auth', () => {
     writeAccessToken(null);
     accessToken.value = null;
     user.value = null;
+    initialising = null;
   }
 
   async function login(email: string, password: string): Promise<void> {
@@ -129,6 +131,17 @@ export const useAuthStore = defineStore('auth', () => {
     }
   }
 
+  /** Single-flight session restore so parallel route changes cannot race. */
+  function ensureInitialised(): Promise<AuthenticatedUser | null> {
+    if (initialised.value) return Promise.resolve(user.value);
+    if (!initialising) {
+      initialising = restore().finally(() => {
+        initialising = null;
+      });
+    }
+    return initialising;
+  }
+
   return {
     user,
     accessToken,
@@ -142,6 +155,7 @@ export const useAuthStore = defineStore('auth', () => {
     login,
     logout,
     restore,
+    ensureInitialised,
     clearSession,
     setSession,
   };

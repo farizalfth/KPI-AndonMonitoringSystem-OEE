@@ -46,13 +46,13 @@ watch(
       :aria-label="title"
       @click.self="!busy && emit('close')"
     >
-      <div ref="panel" class="w-full max-w-lg rounded-lg bg-white shadow-xl">
-        <header class="flex items-start justify-between gap-4 border-b border-slate-200 px-5 py-4">
+      <div ref="panel" class="surface w-full max-w-lg rounded-lg shadow-xl">
+        <header class="border-soft flex items-start justify-between gap-4 border-b px-5 py-4">
           <div>
-            <h3 class="text-base font-semibold text-slate-800">{{ title }}</h3>
-            <p v-if="description" class="mt-0.5 text-sm text-slate-500">{{ description }}</p>
+            <h3 class="text-body text-base font-semibold">{{ title }}</h3>
+            <p v-if="description" class="text-muted mt-0.5 text-sm">{{ description }}</p>
           </div>
-          <button class="rounded p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600" type="button" :disabled="busy" @click="emit('close')">
+          <button class="hover-surface text-muted rounded p-1" type="button" :disabled="busy" @click="emit('close')">
             <span aria-hidden="true">✕</span>
             <span class="sr-only">Close</span>
           </button>
@@ -62,7 +62,7 @@ watch(
           <slot />
         </div>
 
-        <footer v-if="!bare" class="flex justify-end gap-2 border-t border-slate-200 px-5 py-3">
+        <footer v-if="!bare" class="border-soft flex justify-end gap-2 border-t px-5 py-3">
           <slot name="footer">
             <button class="btn-secondary" type="button" :disabled="busy" @click="emit('close')">Cancel</button>
             <button class="btn-primary" type="button" :disabled="busy">

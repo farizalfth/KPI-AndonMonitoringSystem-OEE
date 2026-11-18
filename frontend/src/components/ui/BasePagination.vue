@@ -20,17 +20,17 @@ const pages = computed<number[]>(() => {
 </script>
 
 <template>
-  <div class="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 px-4 py-3 text-sm text-slate-600">
+  <div class="border-soft text-muted flex flex-wrap items-center justify-between gap-3 border-t px-4 py-3 text-sm">
     <p>
       Showing <span class="font-medium">{{ from }}</span>–<span class="font-medium">{{ to }}</span> of
       <span class="font-medium">{{ meta?.total ?? 0 }}</span>
     </p>
 
     <div class="flex items-center gap-2">
-      <label class="flex items-center gap-1 text-xs text-slate-500">
+      <label class="text-muted flex items-center gap-1 text-xs">
         Rows
         <select
-          class="rounded-md border border-slate-300 px-1.5 py-1 text-xs"
+          class="text-body border-soft surface rounded-md border px-1.5 py-1 text-xs"
           :value="limit"
           @change="emit('update:limit', Number(($event.target as HTMLSelectElement).value))"
         >
@@ -51,7 +51,7 @@ const pages = computed<number[]>(() => {
           v-for="page in pages"
           :key="page"
           class="rounded-md px-2.5 py-1 text-sm"
-          :class="page === meta?.page ? 'bg-brand-600 text-white' : 'border border-slate-300 text-slate-700 hover:bg-slate-50'"
+          :class="page === meta?.page ? 'bg-brand-600 text-white' : 'border-soft hover-surface text-body border'"
           type="button"
           @click="emit('change', page)"
         >
