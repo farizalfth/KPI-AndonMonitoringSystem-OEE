@@ -136,7 +136,7 @@ seluruh backend) tetap memakai `DATABASE_URL` biasa:
 
 ```bash
 npm run db:server                                   # schema + seed otomatis
-# backend/.env
+# product-backend-server/.env
 DATABASE_URL=postgres://postgres@127.0.0.1:54329/postgres
 DB_SSL=false
 npm run dev

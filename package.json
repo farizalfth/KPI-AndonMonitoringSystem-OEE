@@ -5,8 +5,8 @@
   "description": "Andon Monitoring System & OEE - Masterdata, Work Order, Operator Playground, Andon/OEE and Production Analytics in one repository",
   "workspaces": [
     "shared",
-    "backend",
-    "frontend"
+    "product-backend-server",
+    "product-fe"
   ],
   "engines": {
     "node": ">=20.19.0"
@@ -14,16 +14,16 @@
   "scripts": {
     "postinstall": "npm run build -w @andon/shared",
     "dev": "concurrently -n api,web -c cyan,magenta \"npm:dev:backend\" \"npm:dev:frontend\"",
-    "dev:backend": "npm run dev -w backend",
+    "dev:backend": "npm run dev -w ./product-backend-server",
     "dev:db": "node scripts/pglite-server.mjs",
     "dev:all": "concurrently -n db,api,web -c yellow,cyan,magenta \"npm:db:server\" \"npm:dev:backend\" \"npm:dev:frontend\"",
-    "dev:frontend": "npm run dev -w frontend",
-    "build": "npm run build -w @andon/shared && npm run build -w backend && npm run build -w frontend",
-    "build:frontend": "npm run build -w frontend",
-    "build:backend": "npm run build -w backend",
-    "typecheck": "npm run typecheck -w @andon/shared && npm run typecheck -w backend && npm run typecheck -w frontend",
-    "lint": "npm run lint -w backend && npm run lint -w frontend",
-    "test": "npm run test -w backend && npm run test -w frontend",
+    "dev:frontend": "npm run dev -w ./product-fe",
+    "build": "npm run build -w @andon/shared && npm run build -w ./product-backend-server && npm run build -w ./product-fe",
+    "build:frontend": "npm run build -w ./product-fe",
+    "build:backend": "npm run build -w ./product-backend-server",
+    "typecheck": "npm run typecheck -w @andon/shared && npm run typecheck -w ./product-backend-server && npm run typecheck -w ./product-fe",
+    "lint": "npm run lint -w ./product-backend-server && npm run lint -w ./product-fe",
+    "test": "npm run test -w ./product-backend-server && npm run test -w ./product-fe",
     "db:schema": "node scripts/db.mjs schema",
     "db:server": "node scripts/pglite-server.mjs",
     "db:seed": "node scripts/db.mjs seed",

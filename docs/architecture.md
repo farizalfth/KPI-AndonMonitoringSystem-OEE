@@ -27,8 +27,8 @@ petunjuk kerja tim ada di [`collaboration.md`](collaboration.md).
 
 ```
 shared/    @andon/shared  -> enum, permission, DTO, kontrak MQTT/Socket.IO
-backend/   Express 4 + TS (CommonJS) + pg + zod + pino + jsonwebtoken
-frontend/  Vue 3 + Vite + TS + Tailwind + Pinia + vue-router + axios + Chart.js
+product-backend-server/   Express 4 + TS (CommonJS) + pg + zod + pino + jsonwebtoken
+product-fe/  Vue 3 + Vite + TS + Tailwind + Pinia + vue-router + axios + Chart.js
 database/  schema.sql + seed.sql (idempotent)
 scripts/   db.mjs (schema | seed | reset | status)
 docs/      api.md, architecture.md, database.md, collaboration.md
@@ -48,7 +48,7 @@ docs/      api.md, architecture.md, database.md, collaboration.md
 - Build ganda: `dist/cjs` (untuk backend Node CommonJS) dan `dist/esm`
   (untuk bundler Vite). Scripts: `npm run build -w @andon/shared`.
 
-### backend/
+### product-backend-server/
 
 Struktur mengikuti modul, bukan lapisan global:
 
@@ -81,7 +81,7 @@ route (authenticate -> requirePermission -> validate(zod))
 - Transaction (`withTransaction`) dipakai pada operasi lintas tabel
   (mis. finish production + update cache `machines.status`).
 
-### frontend/
+### product-fe/
 
 ```
 src/
@@ -154,7 +154,7 @@ menulis ke database; payload invalid masuk dead-letter log, bukan crash.
 
 ## 6. Deployment
 
-- **Frontend** → Vercel (build di root repo, output `frontend/dist`,
+- **Frontend** → Vercel (build di root repo, output `product-fe/dist`,
   rewrite SPA). Env: `VITE_API_BASE_URL`, `VITE_SOCKET_URL`.
 - **Backend** → Node 20+ di Railway/Render/Fly. Env: `DATABASE_URL`,
   `JWT_SECRET`, `JWT_EXPIRES_IN`, `CORS_ORIGIN`, `LOG_LEVEL`, `MQTT_URL`.

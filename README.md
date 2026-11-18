@@ -88,8 +88,8 @@ PGlite server (no Docker needed, see below).
 npm install
 
 # 2. Configure the environment
-cp backend/.env.example backend/.env      # set DATABASE_URL and JWT_SECRET
-cp frontend/.env.example frontend/.env    # optional, dev proxy is the default
+cp product-backend-server/.env.example product-backend-server/.env      # set DATABASE_URL and JWT_SECRET
+cp product-fe/.env.example product-fe/.env    # optional, dev proxy is the default
 node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"  # JWT_SECRET
 
 # 3. Prepare the database (idempotent, safe to re-run)
@@ -123,7 +123,7 @@ npm run db:server               # tcp://127.0.0.1:54329/postgres, schema + seed 
 ```
 
 ```bash
-# backend/.env
+# product-backend-server/.env
 DATABASE_URL=postgres://postgres@127.0.0.1:54329/postgres
 DB_SSL=false
 ```
@@ -154,7 +154,7 @@ docker compose up -d postgres   # schema + seed are mounted as init scripts
 ```
 .
 ├── shared/      @andon/shared — enums, permission matrix, DTOs, realtime contracts
-├── backend/     Express + TypeScript API
+├── product-backend-server/     Express + TypeScript API
 │   ├── src/config/       env (Zod), database pool, transactions, logger
 │   ├── src/lib/          errors, pagination, validation helpers
 │   ├── src/middleware/   authenticate, requirePermission, validate, error handler
@@ -162,7 +162,7 @@ docker compose up -d postgres   # schema + seed are mounted as init scripts
 │   ├── src/modules/      auth, masterdata (+ users)
 │   ├── src/mqtt/         MQTT contract + consumer (Phase 4)
 │   └── src/websocket/    Socket.IO contract + gateway (Phase 5)
-├── frontend/    Vue 3 + Vite application
+├── product-fe/    Vue 3 + Vite application
 │   ├── src/components/   reusable UI (DataTable, BaseModal, StatusBadge, …)
 │   ├── src/modules/      feature folders (masterdata + placeholders per owner)
 │   ├── src/services/     axios instance, ApiError, token storage, REST paths
@@ -230,13 +230,13 @@ Full endpoint reference: [`docs/api.md`](docs/api.md).
 
 | Piece    | Target                          | Notes                                                         |
 | -------- | ------------------------------- | ------------------------------------------------------------- |
-| Frontend | Vercel (`vercel.json` included) | Build at repo root, output `frontend/dist`, SPA rewrites      |
-| Backend  | Railway / Render / Fly.io       | `npm run build -w backend`, then `npm start -w backend`       |
+| Frontend | Vercel (`vercel.json` included) | Build at repo root, output `product-fe/dist`, SPA rewrites   |
+| Backend  | Railway / Render / Fly.io       | `npm run build -w ./product-backend-server`, then `npm start -w ./product-backend-server` |
 | Database | NeonDB                          | Run `db:schema` + `db:seed` once; both scripts are idempotent |
 
 Backend environment variables: `DATABASE_URL`, `JWT_SECRET`, `JWT_EXPIRES_IN`,
 `CORS_ORIGIN`, `LOG_LEVEL`, `MQTT_*`, `WEBSOCKET_ENABLED` — see
-[`backend/.env.example`](backend/.env.example).
+[`product-backend-server/.env.example`](product-backend-server/.env.example).
 
 ## Documentation
 

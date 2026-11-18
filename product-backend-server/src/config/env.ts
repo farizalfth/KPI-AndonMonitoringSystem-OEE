@@ -8,7 +8,7 @@ import { z } from 'zod';
  *
  * Loading order:
  *   1. real process environment (highest priority)
- *   2. backend/.env
+ *   2. product-backend-server/.env
  *   3. repository root .env (convenience for Neon users)
  *
  * The schema validates everything once at import time, so a typo in a variable
@@ -72,7 +72,7 @@ if (!raw.DATABASE_URL && !isProduction) {
    
   console.warn(
     '[env] DATABASE_URL is not set. Database backed routes will fail until it is configured ' +
-      '(see backend/.env.example).',
+      '(see product-backend-server/.env.example).',
   );
 }
 

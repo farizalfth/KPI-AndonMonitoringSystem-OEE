@@ -7,7 +7,7 @@
  *   node scripts/db.mjs reset    drop + recreate the public schema, then schema + seed
  *   node scripts/db.mjs status   list tables and row counts
  *
- * The connection string is read from backend/.env (DATABASE_URL) so the same
+ * The connection string is read from product-backend-server/.env (DATABASE_URL) so the same
  * value is used by the API, the tests and this script. Works with a local
  * docker-compose PostgreSQL as well as with NeonDB.
  */
@@ -23,7 +23,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const rootDir = join(__dirname, '..');
 const databaseDir = join(rootDir, 'database');
 
-dotenv.config({ path: join(rootDir, 'backend', '.env'), quiet: true });
+dotenv.config({ path: join(rootDir, 'product-backend-server', '.env'), quiet: true });
 dotenv.config({ path: join(rootDir, '.env'), quiet: true });
 
 const TABLES = [
@@ -47,7 +47,7 @@ function connectionString() {
   if (!url) {
     console.error(
       '\nDATABASE_URL is not set.\n' +
-        '  - local:   copy backend/.env.example to backend/.env and run `docker compose up -d db`\n' +
+        '  - local:   copy product-backend-server/.env.example to product-backend-server/.env and run `docker compose up -d db`\n' +
         '  - NeonDB:  paste the pooled connection string from the Neon console\n',
     );
     process.exit(1);

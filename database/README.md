@@ -44,7 +44,7 @@ machines 1───* oee_records   shifts 1───* oee_records
 1. Create a project at <https://console.neon.tech>.
 2. Copy the **pooled** connection string, it looks like:
    `postgresql://USER:PASSWORD@ep-xxx-pooler.region.aws.neon.tech/andon?sslmode=require`
-3. Put it into `backend/.env`:
+3. Put it into `product-backend-server/.env`:
 
    ```env
    DATABASE_URL=postgresql://...
@@ -66,7 +66,7 @@ Neon already terminates TLS, so `DB_SSL=true` is used with
 
 ```bash
 docker compose up -d db          # PostgreSQL 16 on localhost:5432
-cp backend/.env.example backend/.env
+cp product-backend-server/.env.example product-backend-server/.env
 npm run db:schema && npm run db:seed
 ```
 

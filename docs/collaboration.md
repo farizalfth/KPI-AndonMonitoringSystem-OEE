@@ -100,7 +100,7 @@ Perubahan kontrak = PR terpisah yang memperbarui `shared/`, `docs/api.md`,
 | Web      | `http://localhost:5173` | dev proxy `/api` → backend        |
 | MQTT     | `mqtt://localhost:1883` | opsional (Phase 4)                |
 
-Salin `backend/.env.example` → `backend/.env`; jangan commit `.env`.
+Salin `product-backend-server/.env.example` → `product-backend-server/.env`; jangan commit `.env`.
 
 ## 8. Timeline yang disepakati
 

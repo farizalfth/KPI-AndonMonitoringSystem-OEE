@@ -22,7 +22,7 @@ export interface RealtimeEvent<T = unknown> {
   emittedAt: string;
 }
 
-/** Channel names used by the Andon page. Mirrors `backend/src/websocket`. */
+/** Channel names used by the Andon page. Mirrors `product-backend-server/src/websocket`. */
 export const REALTIME_EVENTS = {
   PRODUCTION_UPDATE: 'production:update',
   MACHINE_STATUS: 'machine:status',
@@ -59,7 +59,7 @@ export interface MqttTopics {
   lifecycle: (machineCode: string) => string;
 }
 
-/** Topic builder — keep in sync with `backend/src/mqtt/topics.ts`. */
+/** Topic builder — keep in sync with `product-backend-server/src/mqtt/topics.ts`. */
 export const MQTT_TOPIC_ROOT = 'production/machine';
 
 export function mqttTopic(

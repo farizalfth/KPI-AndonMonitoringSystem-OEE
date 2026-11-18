@@ -31,7 +31,7 @@ async function bootstrap(): Promise<void> {
     if (error.code === 'EADDRINUSE') {
       logger.error(
         `Port ${env.PORT} is already in use — another dev server is already running. ` +
-          `Stop it (pkill -f "tsx watch"), or set PORT in backend/.env.`,
+          `Stop it (pkill -f "tsx watch"), or set PORT in product-backend-server/.env.`,
       );
       process.exit(1);
     }
@@ -42,7 +42,7 @@ async function bootstrap(): Promise<void> {
   const databaseUp = await checkDatabaseConnection();
   if (!databaseUp) {
     logger.warn(
-      'Database is not reachable. Set DATABASE_URL in backend/.env, then run `npm run db:schema`.',
+      'Database is not reachable. Set DATABASE_URL in product-backend-server/.env, then run `npm run db:schema`.',
     );
   }
 

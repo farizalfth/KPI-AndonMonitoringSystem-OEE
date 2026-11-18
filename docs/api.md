@@ -88,7 +88,7 @@ All list endpoints accept:
 
 ---
 
-## 2. Auth — member 1 (`backend/src/modules/auth`)
+## 2. Auth — member 1 (`product-backend-server/src/modules/auth`)
 
 ### `POST /api/auth/login`
 
@@ -144,7 +144,7 @@ password.
 
 ---
 
-## 3. Masterdata — member 1 (`backend/src/modules/masterdata`)
+## 3. Masterdata — member 1 (`product-backend-server/src/modules/masterdata`)
 
 All resources below are **generic**: the same five routes exist for
 `shifts`, `items`, `machines`, `abnormalities`, `defects`, `production-setups`
@@ -188,7 +188,7 @@ DELETE /api/defects/:id
 
 ---
 
-## 4. Work Order — member 2 (`backend/src/modules/workorder`)
+## 4. Work Order — member 2 (`product-backend-server/src/modules/workorder`)
 
 | Method   | Path                           | Permission          | Description                                                                                 |
 | -------- | ------------------------------ | ------------------- | ------------------------------------------------------------------------------------------- |
@@ -213,7 +213,7 @@ APPROVED / RUNNING ──cancel──► CANCELLED
 
 ---
 
-## 5. Production — member 2 (`backend/src/modules/production`)
+## 5. Production — member 2 (`product-backend-server/src/modules/production`)
 
 Every action writes **exactly one** `production_logs` row. `BREAK`,
 `ABNORMALITY` and `SETUP` additionally open a `downtime_logs` interval
@@ -243,7 +243,7 @@ is not `APPROVED`/`RUNNING`, returns `422 BUSINESS_RULE_VIOLATION`.
 
 ---
 
-## 6. OEE — member 3 (`backend/src/modules/oee`)
+## 6. OEE — member 3 (`product-backend-server/src/modules/oee`)
 
 | Method | Path                 | Permission       | Description                                                                                                          |
 | ------ | -------------------- | ---------------- | -------------------------------------------------------------------------------------------------------------------- |
@@ -268,7 +268,7 @@ oee          = availability * performance * quality      (stored as 0..1)
 
 ---
 
-## 7. Production Analytics — member 4 (`backend/src/modules/analytics`)
+## 7. Production Analytics — member 4 (`product-backend-server/src/modules/analytics`)
 
 Shared filters: `dateFrom`, `dateTo` (ISO dates, required),
 `shiftId?`, `machineId?`, `itemId?`.
@@ -289,7 +289,7 @@ All numbers are aggregated from `production_logs` / `downtime_logs` /
 
 ---
 
-## 8. Reference dashboards — `backend/src/modules/reporting`
+## 8. Reference dashboards — `product-backend-server/src/modules/reporting`
 
 Endpoints yang dipakai layar Overview per role, Production Performance, Andon
 Monitoring dan Production Analytics. Semua angka diagregasi langsung dari tabel

@@ -20,7 +20,7 @@ import { setDatabasePool, type DatabaseClient, type DatabasePool } from '../../s
  */
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-/** `backend/tests/helpers` -> repository root */
+/** `product-backend-server/tests/helpers` -> repository root */
 export const repoRoot = join(__dirname, '..', '..', '..');
 
 export interface TestDatabase {

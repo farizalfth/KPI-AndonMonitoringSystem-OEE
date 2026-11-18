@@ -66,7 +66,7 @@ function getPool(): DatabasePool {
 
   if (!env.DATABASE_URL) {
     throw new AppError(
-      'DATABASE_URL is not configured. Copy backend/.env.example to backend/.env and set it.',
+      'DATABASE_URL is not configured. Copy product-backend-server/.env.example to product-backend-server/.env and set it.',
       500,
       'DATABASE_NOT_CONFIGURED',
     );
