@@ -10,7 +10,8 @@ import { setDatabasePool, type DatabaseClient, type DatabasePool } from '../../s
  * Integration test harness.
  *
  * Boots a real PostgreSQL (PGlite — PostgreSQL compiled to WebAssembly) in
- * memory and applies `database/schema.sql` + `database/seed.sql` to it. That
+ * memory and applies `product-backend-server/database/schema.sql` +
+ * `product-backend-server/database/seed.sql` to it. That
  * means the schema, the seed and the SQL in the repositories are verified
  * against a genuine PostgreSQL engine, without Docker and without a NeonDB
  * account.
@@ -20,8 +21,8 @@ import { setDatabasePool, type DatabaseClient, type DatabasePool } from '../../s
  */
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-/** `product-backend-server/tests/helpers` -> repository root */
-export const repoRoot = join(__dirname, '..', '..', '..');
+/** `product-backend-server/tests/helpers` -> product-backend-server */
+export const backendRoot = join(__dirname, '..', '..');
 
 export interface TestDatabase {
   pool: DatabasePool;
@@ -42,7 +43,7 @@ export async function createTestDatabase(options: { fresh?: boolean } = {}): Pro
     }) as unknown as DatabasePool;
 
     const apply = async (fileName: string) => {
-      const sql = await readFile(join(repoRoot, 'database', fileName), 'utf8');
+      const sql = await readFile(join(backendRoot, 'database', fileName), 'utf8');
       await pool.query(sql);
     };
 
@@ -110,7 +111,7 @@ export async function createTestDatabase(options: { fresh?: boolean } = {}): Pro
   };
 
   const apply = async (fileName: string) => {
-    const sql = await readFile(join(repoRoot, 'database', fileName), 'utf8');
+    const sql = await readFile(join(backendRoot, 'database', fileName), 'utf8');
     await client.exec(sql);
   };
 

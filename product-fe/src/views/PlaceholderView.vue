@@ -2,6 +2,7 @@
 import { useRoute } from 'vue-router';
 
 import PageHeader from '@/components/ui/PageHeader.vue';
+import { t } from '@/i18n';
 
 /**
  * Placeholder for the modules owned by the other team members.
@@ -14,21 +15,21 @@ const route = useRoute();
 <template>
   <section>
     <PageHeader
-      :title="String(route.meta.title ?? 'Module')"
-      :description="`Planned owner: ${String(route.meta.plannedBy ?? 'unassigned')}`"
+      :title="t(String(route.meta.title ?? 'Module'))"
+      :description="`${t('Planned owner: ')}${t(String(route.meta.plannedBy ?? 'unassigned'))}`"
     />
 
     <div class="card p-6">
-      <h3 class="text-body text-sm font-semibold">Not implemented in this phase</h3>
+      <h3 class="text-body text-sm font-semibold">{{ t('Not implemented in this phase') }}</h3>
       <p class="text-muted mt-2 max-w-2xl text-sm">
-        This screen is intentionally a placeholder. The layout, the navigation entry and the permission
-        guard (<span class="font-mono text-xs">{{ (route.meta.permissions ?? []).join(', ') }}</span>) are in
-        place, so the feature owner only has to add the view and register it in
-        <span class="font-mono text-xs">src/router/index.ts</span>.
+        {{ t('This screen is intentionally a placeholder. The layout, the navigation entry and the permission guard (') }}
+        <span class="font-mono text-xs">{{ (route.meta.permissions ?? []).join(', ') }}</span>
+        {{ t(') are in place, so the feature owner only has to add the view and register it in ') }}
+        <span class="font-mono text-xs">{{ t('src/router/index.ts') }}</span>.
       </p>
       <p class="text-muted mt-4 text-sm">
-        Check <span class="font-mono text-xs">docs/collaboration.md</span> for the agreed API contract and
-        the module ownership split.
+        {{ t('Check ') }}<span class="font-mono text-xs">{{ t('docs/collaboration.md') }}</span>
+        {{ t(' for the agreed API contract and the module ownership split.') }}
       </p>
     </div>
   </section>

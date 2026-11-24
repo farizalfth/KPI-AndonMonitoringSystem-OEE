@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue';
 
+import { t } from '@/i18n';
+
 const props = withDefaults(
   defineProps<{
     open: boolean;
@@ -54,7 +56,7 @@ watch(
           </div>
           <button class="hover-surface text-muted rounded p-1" type="button" :disabled="busy" @click="emit('close')">
             <span aria-hidden="true">✕</span>
-            <span class="sr-only">Close</span>
+            <span class="sr-only">{{ t('Close') }}</span>
           </button>
         </header>
 
@@ -64,9 +66,9 @@ watch(
 
         <footer v-if="!bare" class="border-soft flex justify-end gap-2 border-t px-5 py-3">
           <slot name="footer">
-            <button class="btn-secondary" type="button" :disabled="busy" @click="emit('close')">Cancel</button>
+            <button class="btn-secondary" type="button" :disabled="busy" @click="emit('close')">{{ t('Cancel') }}</button>
             <button class="btn-primary" type="button" :disabled="busy">
-              {{ busy ? 'Saving…' : 'Save' }}
+              {{ busy ? t('Saving…') : t('Save') }}
             </button>
           </slot>
         </footer>

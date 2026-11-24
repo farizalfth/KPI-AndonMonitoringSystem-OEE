@@ -3,7 +3,8 @@
  *
  * These constants are the single source of truth shared by the backend, the
  * frontend and the database CHECK constraints. When you add a value here you
- * MUST also update the matching CHECK constraint in `database/schema.sql`
+ * MUST also update the matching CHECK constraint in
+ * `product-backend-server/database/schema.sql`
  * (coordinated change, see docs/collaboration.md).
  */
 

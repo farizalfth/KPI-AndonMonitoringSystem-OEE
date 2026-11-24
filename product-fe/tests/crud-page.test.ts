@@ -1,6 +1,7 @@
 import { flushPromises, mount, type VueWrapper } from '@vue/test-utils';
 import { beforeEach, describe, expect, it } from 'vitest';
 
+import { setLocale } from '@/i18n';
 import CrudPage from '@/modules/masterdata/components/CrudPage.vue';
 import type { CrudPageProps } from '@/modules/masterdata/types';
 import { resetLocalData } from '@/services/local-data';
@@ -57,6 +58,7 @@ function numberInputs(wrapper: VueWrapper) {
 }
 
 beforeEach(() => {
+  setLocale('EN');
   resetLocalData();
 });
 

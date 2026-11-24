@@ -1,0 +1,4 @@
+packages:
+  - shared
+  - product-backend-server
+  - product-fe

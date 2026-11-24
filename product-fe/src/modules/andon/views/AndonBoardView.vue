@@ -3,6 +3,7 @@ import type { AndonDashboard } from '@andon/shared';
 
 import { computed, onMounted, ref } from 'vue';
 import { useAutoRefresh } from '@/composables/useAutoRefresh';
+import { currentLocale, t } from '@/i18n';
 import { getAndonDashboard, rangeForDays } from '@/services/dashboard';
 
 const DCS_PINS = [
@@ -26,7 +27,7 @@ async function load(): Promise<void> {
   try {
     data.value = await getAndonDashboard(rangeForDays(7));
   } catch (caught) {
-    error.value = caught instanceof Error ? caught.message : 'Gagal memuat data Andon.';
+    error.value = caught instanceof Error ? caught.message : t('Gagal memuat data Andon.');
   } finally {
     loading.value = false;
   }
@@ -37,11 +38,11 @@ onMounted(load);
 const { enabled: autoRefresh, lastUpdated, refresh, toggle: toggleAutoRefresh } = useAutoRefresh(load, 10_000);
 
 const summaryCards = computed(() => [
-  { label: 'Total Mesin', value: data.value?.summary.total ?? 0, tone: 'chip-mute' },
-  { label: 'RUNNING', value: data.value?.summary.running ?? 0, tone: 'chip-ok' },
-  { label: 'STOP', value: data.value?.summary.down ?? 0, tone: 'chip-bad' },
-  { label: 'DANDORI', value: data.value?.summary.setup ?? 0, tone: 'chip-warn' },
-  { label: 'WAIT', value: data.value?.summary.idle ?? 0, tone: 'chip-mute' },
+  { label: t('Total Mesin'), value: data.value?.summary.total ?? 0, tone: 'chip-mute' },
+  { label: t('RUNNING'), value: data.value?.summary.running ?? 0, tone: 'chip-ok' },
+  { label: t('STOP'), value: data.value?.summary.down ?? 0, tone: 'chip-bad' },
+  { label: t('DANDORI'), value: data.value?.summary.setup ?? 0, tone: 'chip-warn' },
+  { label: t('WAIT'), value: data.value?.summary.idle ?? 0, tone: 'chip-mute' },
 ]);
 
 function tileTone(status: string): string {
@@ -52,10 +53,10 @@ function tileTone(status: string): string {
 }
 
 function labelFor(status: string): string {
-  if (status === 'RUNNING') return 'RUNNING';
-  if (status === 'DOWN') return 'STOP';
-  if (status === 'SETUP') return 'DANDORI';
-  return 'WAIT';
+  if (status === 'RUNNING') return t('RUNNING');
+  if (status === 'DOWN') return t('STOP');
+  if (status === 'SETUP') return t('DANDORI');
+  return t('WAIT');
 }
 
 function eventTone(eventType: string): string {
@@ -64,9 +65,17 @@ function eventTone(eventType: string): string {
   return 'chip-mute';
 }
 
+function localeTag(): string {
+  return currentLocale.value === 'EN' ? 'en-US' : 'id-ID';
+}
+
 function time(value: string | null): string {
   if (!value) return '-';
-  return new Date(value).toLocaleString('id-ID', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+  return new Date(value).toLocaleString(localeTag(), { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+}
+
+function timeOnly(value: Date): string {
+  return value.toLocaleTimeString(localeTag());
 }
 </script>
 
@@ -76,24 +85,24 @@ function time(value: string | null): string {
       <div>
         <div class="flex items-center gap-2">
           <span class="dot dot-live" aria-hidden="true" />
-          <p class="text-[11px] font-bold uppercase tracking-[0.14em]" style="color: var(--sub)">Live dari sinyal DCS</p>
+          <p class="text-[11px] font-bold uppercase tracking-[0.14em]" style="color: var(--sub)">{{ t('Live dari sinyal DCS') }}</p>
         </div>
-        <h2 class="mt-1 text-xl font-extrabold tracking-tight" style="color: var(--ink)">Andon Monitoring</h2>
+        <h2 class="mt-1 text-xl font-extrabold tracking-tight" style="color: var(--ink)">{{ t('Andon Monitoring') }}</h2>
         <p class="text-xs" style="color: var(--sub)">
-          Kondisi mesin sekarang · sinyal panel DCS (R1–R12) · riwayat downtime dan kejadian.
+          {{ t('Kondisi mesin sekarang · sinyal panel DCS (R1–R12) · riwayat downtime dan kejadian.') }}
         </p>
         <p v-if="lastUpdated" class="num text-[11px]" style="color: var(--good)">
-          Diperbarui {{ lastUpdated.toLocaleTimeString('id-ID') }}
+          {{ t('Diperbarui') }} {{ timeOnly(lastUpdated) }}
         </p>
       </div>
       <div class="flex items-center gap-2">
         <button class="btn-secondary btn-sm" type="button" @click="toggleAutoRefresh">
-          {{ autoRefresh ? 'Auto 10s' : 'Auto mati' }}
+          {{ autoRefresh ? t('Auto 10s') : t('Auto mati') }}
         </button>
         <button class="btn-secondary btn-sm" type="button" @click="expanded = !expanded">
-          {{ expanded ? 'Keluar layar penuh' : 'Layar penuh' }}
+          {{ expanded ? t('Keluar layar penuh') : t('Layar penuh') }}
         </button>
-        <button class="btn-primary btn-sm" type="button" @click="refresh">Refresh</button>
+        <button class="btn-primary btn-sm" type="button" @click="refresh">{{ t('Refresh') }}</button>
       </div>
     </div>
 
@@ -109,13 +118,13 @@ function time(value: string | null): string {
       </div>
 
       <div>
-        <h3 class="mb-2 text-sm font-bold" style="color: var(--ink)">Kondisi mesin sekarang</h3>
+        <h3 class="mb-2 text-sm font-bold" style="color: var(--ink)">{{ t('Kondisi mesin sekarang') }}</h3>
         <div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
           <article v-for="machine in data.machines" :key="machine.id" class="tile" :class="tileTone(machine.status)">
             <div class="flex items-start justify-between gap-2">
               <div class="min-w-0">
                 <p class="truncate text-base font-extrabold" style="color: var(--ink)">{{ machine.code }}</p>
-                <p class="truncate text-xs" style="color: var(--sub)">{{ machine.name }} · {{ machine.itemName ?? 'No part' }}</p>
+                <p class="truncate text-xs" style="color: var(--sub)">{{ machine.name }} · {{ machine.itemName ?? t('No part') }}</p>
               </div>
               <span
                 class="chip"
@@ -126,17 +135,17 @@ function time(value: string | null): string {
             </div>
             <div class="mt-3 grid grid-cols-2 gap-2 text-xs">
               <div class="rounded-lg p-2" style="background: var(--card)">
-                <p style="color: var(--sub)">Sinyal</p>
+                <p style="color: var(--sub)">{{ t('Sinyal') }}</p>
                 <p class="num font-bold" style="color: var(--ink)">{{ machine.signal }}</p>
               </div>
               <div class="rounded-lg p-2" style="background: var(--card)">
-                <p style="color: var(--sub)">Fungsi panel</p>
+                <p style="color: var(--sub)">{{ t('Fungsi panel') }}</p>
                 <p class="font-semibold" style="color: var(--ink)">{{ machine.signalLabel }}</p>
               </div>
             </div>
             <div class="mt-2 flex items-center justify-between text-xs">
-              <span class="num" style="color: var(--sub)">Output {{ machine.totalOutput.toLocaleString('id-ID') }} pcs</span>
-              <span class="num" style="color: var(--loss)">DT {{ machine.downtimeMinutes }} m</span>
+              <span class="num" style="color: var(--sub)">{{ t('Output') }} {{ machine.totalOutput.toLocaleString(localeTag()) }} {{ t('pcs') }}</span>
+              <span class="num" style="color: var(--loss)">{{ t('DT') }} {{ machine.downtimeMinutes }} {{ t('m') }}</span>
             </div>
           </article>
         </div>
@@ -145,23 +154,23 @@ function time(value: string | null): string {
       <div class="grid gap-4 lg:grid-cols-2">
         <div class="card overflow-hidden">
           <div class="flex items-center justify-between border-b px-4 py-3" style="border-color: var(--line)">
-            <h3 class="text-sm font-bold" style="color: var(--ink)">Riwayat downtime</h3>
-            <span class="chip chip-warn">7 hari terakhir</span>
+            <h3 class="text-sm font-bold" style="color: var(--ink)">{{ t('Riwayat downtime') }}</h3>
+            <span class="chip chip-warn">{{ t('7 hari terakhir') }}</span>
           </div>
           <div class="max-h-80 overflow-auto">
             <table class="tbl">
               <thead>
-                <tr><th>Mulai</th><th>Mesin</th><th>Alasan</th><th class="text-right">Durasi</th><th>Status</th></tr>
+                <tr><th>{{ t('Mulai') }}</th><th>{{ t('Mesin') }}</th><th>{{ t('Alasan') }}</th><th class="text-right">{{ t('Durasi') }}</th><th>{{ t('Status') }}</th></tr>
               </thead>
               <tbody>
                 <tr v-for="row in data.downtime" :key="row.id">
                   <td class="num text-xs">{{ time(row.startTime) }}</td>
                   <td class="num font-semibold">{{ row.machineCode }}</td>
                   <td style="color: var(--ink)">{{ row.reasonName ?? row.reasonType }}</td>
-                  <td class="num text-right">{{ row.durationSeconds ? Math.round(row.durationSeconds / 60) : 0 }} m</td>
-                  <td><span class="chip" :class="row.open ? 'chip-bad' : 'chip-ok'">{{ row.open ? 'OPEN' : 'CLOSED' }}</span></td>
+                  <td class="num text-right">{{ row.durationSeconds ? Math.round(row.durationSeconds / 60) : 0 }} {{ t('m') }}</td>
+                  <td><span class="chip" :class="row.open ? 'chip-bad' : 'chip-ok'">{{ row.open ? t('OPEN') : t('CLOSED') }}</span></td>
                 </tr>
-                <tr v-if="data.downtime.length === 0"><td colspan="5" class="text-center" style="color: var(--sub)">Data not found</td></tr>
+                <tr v-if="data.downtime.length === 0"><td colspan="5" class="text-center" style="color: var(--sub)">{{ t('Data not found') }}</td></tr>
               </tbody>
             </table>
           </div>
@@ -169,12 +178,12 @@ function time(value: string | null): string {
 
         <div class="card overflow-hidden">
           <div class="border-b px-4 py-3" style="border-color: var(--line)">
-            <h3 class="text-sm font-bold" style="color: var(--ink)">Riwayat sinyal / event</h3>
+            <h3 class="text-sm font-bold" style="color: var(--ink)">{{ t('Riwayat sinyal / event') }}</h3>
           </div>
           <div class="max-h-80 overflow-auto">
             <table class="tbl">
               <thead>
-                <tr><th>Waktu</th><th>Mesin</th><th>Event</th><th>Operator</th></tr>
+                <tr><th>{{ t('Waktu') }}</th><th>{{ t('Mesin') }}</th><th>{{ t('Event') }}</th><th>{{ t('Operator') }}</th></tr>
               </thead>
               <tbody>
                 <tr v-for="row in data.recentEvents.slice(0, 40)" :key="row.id">
@@ -183,7 +192,7 @@ function time(value: string | null): string {
                   <td><span class="chip" :class="eventTone(row.eventType)">{{ row.result ?? row.eventType }}</span></td>
                   <td class="text-xs">{{ row.userName }}</td>
                 </tr>
-                <tr v-if="data.recentEvents.length === 0"><td colspan="4" class="text-center" style="color: var(--sub)">Data not found</td></tr>
+                <tr v-if="data.recentEvents.length === 0"><td colspan="4" class="text-center" style="color: var(--sub)">{{ t('Data not found') }}</td></tr>
               </tbody>
             </table>
           </div>
@@ -191,7 +200,7 @@ function time(value: string | null): string {
       </div>
 
       <div class="card p-4">
-        <h3 class="mb-2 text-sm font-bold" style="color: var(--ink)">Peta sinyal panel DCS</h3>
+        <h3 class="mb-2 text-sm font-bold" style="color: var(--ink)">{{ t('Peta sinyal panel DCS') }}</h3>
         <div class="grid gap-2 text-xs sm:grid-cols-2 lg:grid-cols-4">
           <div
             v-for="pin in DCS_PINS"
@@ -200,24 +209,24 @@ function time(value: string | null): string {
           >
             <span class="num font-bold" style="color: var(--accent)">{{ pin.relay }}</span>
             <span class="font-semibold" style="color: var(--ink)">{{ pin.signal }}</span>
-            <span style="color: var(--sub)">{{ pin.fungsi }}</span>
+            <span style="color: var(--sub)">{{ t(pin.fungsi) }}</span>
           </div>
         </div>
       </div>
     </template>
 
-    <div v-else-if="loading" class="card p-8 text-center text-sm" style="color: var(--sub)">Memuat data Andon…</div>
+    <div v-else-if="loading" class="card p-8 text-center text-sm" style="color: var(--sub)">{{ t('Memuat data Andon…') }}</div>
 
     <div v-if="expanded" class="andon-fullscreen p-4">
       <div class="mb-4 flex items-center justify-between">
-        <h2 class="text-lg font-extrabold" style="color: var(--ink)">Andon Board · Layar penuh</h2>
-        <button class="btn-secondary btn-sm" type="button" @click="expanded = false">Tutup</button>
+        <h2 class="text-lg font-extrabold" style="color: var(--ink)">{{ t('Andon Board') }} · {{ t('Layar penuh') }}</h2>
+        <button class="btn-secondary btn-sm" type="button" @click="expanded = false">{{ t('Tutup') }}</button>
       </div>
       <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         <article v-for="machine in data?.machines ?? []" :key="machine.id" class="tile" :class="tileTone(machine.status)">
           <p class="text-2xl font-extrabold" style="color: var(--ink)">{{ machine.code }}</p>
           <p class="text-sm font-bold" style="color: var(--sub)">{{ labelFor(machine.status) }}</p>
-          <p class="num mt-2 text-sm" style="color: var(--ink)">{{ machine.totalOutput.toLocaleString('id-ID') }} pcs</p>
+          <p class="num mt-2 text-sm" style="color: var(--ink)">{{ machine.totalOutput.toLocaleString(localeTag()) }} {{ t('pcs') }}</p>
           <p class="text-xs" style="color: var(--sub)">{{ machine.signalLabel }}</p>
         </article>
       </div>

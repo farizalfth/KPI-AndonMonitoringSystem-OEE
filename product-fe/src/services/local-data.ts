@@ -1,6 +1,7 @@
 import type { PaginationMeta } from '@andon/shared';
 import { MAX_PAGE_SIZE } from '@andon/shared';
 
+import { t } from '@/i18n';
 import { ApiError } from '@/services/api-error';
 
 /**
@@ -17,7 +18,7 @@ import { ApiError } from '@/services/api-error';
  *     backend.
  *
  * Rows are persisted in `localStorage`, so edits survive a page reload, and the
- * seed data mirrors `database/seed.sql` (same ids) which keeps foreign keys
+ * seed data mirrors `product-backend-server/database/seed.sql` (same ids) which keeps foreign keys
  * between resources resolvable in both modes.
  */
 export type LocalRow = Record<string, unknown>;
@@ -177,7 +178,7 @@ function assertCodeIsFree(path: string, data: LocalRow, excludeId?: string): voi
   const clash = load(path).some(
     (row) => row.id !== excludeId && String(row.code ?? '').toLowerCase() === code.toLowerCase(),
   );
-  if (clash) throw new ApiError(`Code "${code}" already exists`, 'CONFLICT', 409, { field: 'code' });
+  if (clash) throw new ApiError(`${t('Code already exists')}: ${code}`, 'CONFLICT', 409, { field: 'code' });
 }
 
 export function createLocal<T>(path: string, body: LocalRow): T {
@@ -194,7 +195,7 @@ export function createLocal<T>(path: string, body: LocalRow): T {
 export function updateLocal<T>(path: string, id: string, body: LocalRow): T {
   const rows = load(path);
   const index = rows.findIndex((row) => row.id === id);
-  if (index === -1) throw new ApiError('Record not found', 'NOT_FOUND', 404);
+  if (index === -1) throw new ApiError(t('Record not found'), 'NOT_FOUND', 404);
 
   if (body.code !== undefined) assertCodeIsFree(path, body, id);
 
@@ -212,7 +213,7 @@ export function updateLocal<T>(path: string, id: string, body: LocalRow): T {
 export function removeLocal(path: string, id: string): void {
   const rows = load(path);
   const index = rows.findIndex((row) => row.id === id);
-  if (index === -1) throw new ApiError('Record not found', 'NOT_FOUND', 404);
+  if (index === -1) throw new ApiError(t('Record not found'), 'NOT_FOUND', 404);
 
   rows.splice(index, 1);
   persist(path, rows);
@@ -233,7 +234,7 @@ export function resetLocalData(): void {
 }
 
 /* ------------------------------------------------------------------ */
-/* seed data (mirrors database/seed.sql)                               */
+/* seed data (mirrors product-backend-server/database/seed.sql)                               */
 /* ------------------------------------------------------------------ */
 
 function today(): string {

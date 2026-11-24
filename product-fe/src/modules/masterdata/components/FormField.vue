@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 
+import { t } from '@/i18n';
 import type { FieldConfig, FieldValue } from '@/modules/masterdata/types';
 
 const props = defineProps<{
@@ -49,13 +50,13 @@ const span = computed(() => (props.field.colSpan === 2 || props.field.type === '
 <template>
   <label v-if="props.field.type === 'checkbox'" class="flex items-center gap-2 sm:col-span-2">
     <input v-model="value" type="checkbox" class="border-soft h-4 w-4 rounded" :disabled="props.disabled" />
-    <span class="text-body text-sm">{{ props.field.label }}</span>
-    <span v-if="props.error" class="text-danger text-xs">{{ props.error }}</span>
+    <span class="text-body text-sm">{{ t(props.field.label) }}</span>
+    <span v-if="props.error" class="text-danger text-xs">{{ t(props.error) }}</span>
   </label>
 
   <div v-else class="block" :class="span">
     <span class="field-label">
-      {{ props.field.label }}
+      {{ t(props.field.label) }}
       <span v-if="props.field.required" class="text-danger">*</span>
     </span>
 
@@ -67,8 +68,8 @@ const span = computed(() => (props.field.colSpan === 2 || props.field.type === '
       :disabled="props.disabled"
       @change="onSelect"
     >
-      <option value="" disabled>{{ props.field.placeholder ?? 'Select…' }}</option>
-      <option v-for="option in props.options" :key="option.value" :value="option.value">{{ option.label }}</option>
+      <option value="" disabled>{{ props.field.placeholder ? t(props.field.placeholder) : t('Select…') }}</option>
+      <option v-for="option in props.options" :key="option.value" :value="option.value">{{ t(option.label) }}</option>
     </select>
 
     <textarea
@@ -76,7 +77,7 @@ const span = computed(() => (props.field.colSpan === 2 || props.field.type === '
       class="field-input"
       rows="3"
       :class="props.error ? 'is-error' : ''"
-      :placeholder="props.field.placeholder"
+      :placeholder="props.field.placeholder ? t(props.field.placeholder) : undefined"
       :disabled="props.disabled"
       :value="String(props.modelValue ?? '')"
       @input="onTextInput"
@@ -90,13 +91,13 @@ const span = computed(() => (props.field.colSpan === 2 || props.field.type === '
       :step="props.field.step"
       :min="props.field.min"
       :max="props.field.max"
-      :placeholder="props.field.placeholder"
+      :placeholder="props.field.placeholder ? t(props.field.placeholder) : undefined"
       :disabled="props.disabled"
       :value="props.modelValue === null || props.modelValue === undefined ? '' : String(props.modelValue)"
       @input="onTextInput"
     />
 
-    <span v-if="props.error" class="text-danger mt-1 block text-xs">{{ props.error }}</span>
-    <span v-else-if="props.field.hint" class="text-muted mt-1 block text-xs">{{ props.field.hint }}</span>
+    <span v-if="props.error" class="text-danger mt-1 block text-xs">{{ t(props.error) }}</span>
+    <span v-else-if="props.field.hint" class="text-muted mt-1 block text-xs">{{ t(props.field.hint) }}</span>
   </div>
 </template>

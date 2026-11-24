@@ -1,7 +1,8 @@
 # Database
 
 PostgreSQL 14+ (dipakai juga di NeonDB). Semua modul berbagi satu skema.
-Ringkasan struktur ada di [`../database/README.md`](../database/README.md);
+Ringkasan struktur ada di
+[`../product-backend-server/database/README.md`](../product-backend-server/database/README.md);
 dokumen ini menjelaskan **keputusan** desainnya.
 
 ## 1. Diagram relasi
@@ -129,7 +130,7 @@ ALTER TABLE machines ALTER COLUMN barcode DROP DEFAULT;
 
 ## 4.1 Menjalankan database lokal tanpa Docker
 
-`scripts/pglite-server.mjs` menjalankan [PGlite](https://pglite.dev) — PostgreSQL
+`product-backend-server/scripts/pglite-server.mjs` menjalankan [PGlite](https://pglite.dev) — PostgreSQL
 yang dikompilasi ke WebAssembly — lalu menyajikannya lewat **PostgreSQL wire
 protocol** di `tcp://127.0.0.1:54329/postgres`. Karena itu `node-postgres` (dan
 seluruh backend) tetap memakai `DATABASE_URL` biasa:
@@ -142,9 +143,10 @@ DB_SSL=false
 npm run dev
 ```
 
-- Direktori data `.pglite/` di-git-ignore; `npm run db:server -- --fresh`
-  mengulang dari database kosong.
-- Skema dan seed tetap `database/schema.sql` dan `database/seed.sql` — tidak
+- Direktori data `product-backend-server/.pglite/` di-git-ignore;
+  `npm run db:server -- --fresh` mengulang dari database kosong.
+- Skema dan seed tetap `product-backend-server/database/schema.sql` dan
+  `product-backend-server/database/seed.sql` — tidak
   ada skema khusus PGlite, jadi perilakunya sama dengan NeonDB.
 - Extension `pgcrypto` (`gen_random_uuid()`) tersedia di PGlite; di NeonDB
   sudah aktif secara default.

@@ -4,6 +4,7 @@ import { h, isVNode } from 'vue';
 
 import BasePagination from '@/components/ui/BasePagination.vue';
 import type { TableColumn } from '@/components/ui/table';
+import { t } from '@/i18n';
 
 const props = withDefaults(
   defineProps<{
@@ -17,7 +18,7 @@ const props = withDefaults(
     canWrite?: boolean;
     rowKey?: string;
   }>(),
-  { loading: false, error: null, emptyText: 'No records found.', canWrite: false, rowKey: 'id' },
+  { loading: false, error: null, emptyText: '', canWrite: false, rowKey: 'id' },
 );
 
 const emit = defineEmits<{
@@ -58,7 +59,7 @@ function cellRenderer(column: TableColumn, row: Record<string, unknown>) {
               {{ column.label }}
             </th>
             <th v-if="canWrite" class="px-4 py-2.5 text-right text-xs font-semibold uppercase tracking-wide text-muted">
-              Actions
+              {{ t('Actions') }}
             </th>
           </tr>
         </thead>
@@ -66,12 +67,12 @@ function cellRenderer(column: TableColumn, row: Record<string, unknown>) {
         <tbody class="surface divide-y divide-[color:var(--line)]">
           <tr v-if="loading">
             <td :colspan="props.columns.length + (canWrite ? 1 : 0)" class="px-4 py-8 text-center text-sm text-muted">
-              Loading…
+              {{ t('Loading…') }}
             </td>
           </tr>
           <tr v-else-if="rows.length === 0">
             <td :colspan="props.columns.length + (canWrite ? 1 : 0)" class="px-4 py-8 text-center text-sm text-muted">
-              {{ emptyText }}
+              {{ t(emptyText || 'No records found.') }}
             </td>
           </tr>
           <tr v-for="row in rows" v-else :key="String(row[rowKey])" class="row-hover">
@@ -87,8 +88,8 @@ function cellRenderer(column: TableColumn, row: Record<string, unknown>) {
               <component :is="cellRenderer(column, row)" />
             </td>
             <td v-if="canWrite" class="table-cell text-right">
-              <button class="btn-secondary px-2 py-1 text-xs" type="button" @click="emit('edit', row)">Edit</button>
-              <button class="btn-danger ml-2 px-2 py-1 text-xs" type="button" @click="emit('remove', row)">Delete</button>
+              <button class="btn-secondary px-2 py-1 text-xs" type="button" @click="emit('edit', row)">{{ t('Edit') }}</button>
+              <button class="btn-danger ml-2 px-2 py-1 text-xs" type="button" @click="emit('remove', row)">{{ t('Delete') }}</button>
             </td>
           </tr>
         </tbody>

@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { t } from '@/i18n';
+
 withDefaults(
   defineProps<{
     label: string;
@@ -9,14 +11,14 @@ withDefaults(
     required?: boolean;
     disabled?: boolean;
   }>(),
-  { placeholder: 'Select…', error: '', hint: '' },
+  { placeholder: '', error: '', hint: '' },
 );
 </script>
 
 <template>
   <label class="block">
     <span class="field-label">
-      {{ label }}
+      {{ t(label) }}
       <span v-if="required" class="text-danger">*</span>
     </span>
     <select
@@ -25,17 +27,17 @@ withDefaults(
       :disabled="disabled"
       v-bind="$attrs"
     >
-      <option value="" disabled>{{ placeholder }}</option>
+      <option value="" disabled>{{ placeholder || t('Select…') }}</option>
       <option
         v-for="option in options"
         :key="option.value"
         :value="option.value"
         :disabled="option.disabled"
       >
-        {{ option.label }}
+        {{ t(option.label) }}
       </option>
     </select>
-    <span v-if="error" class="text-danger mt-1 block text-xs">{{ error }}</span>
-    <span v-else-if="hint" class="text-muted mt-1 block text-xs">{{ hint }}</span>
+    <span v-if="error" class="text-danger mt-1 block text-xs">{{ t(error) }}</span>
+    <span v-else-if="hint" class="text-muted mt-1 block text-xs">{{ t(hint) }}</span>
   </label>
 </template>

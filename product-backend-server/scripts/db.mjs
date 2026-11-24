@@ -2,10 +2,10 @@
 /**
  * Database helper for the Andon Monitoring System & OEE.
  *
- *   node scripts/db.mjs schema   apply database/schema.sql  (idempotent)
- *   node scripts/db.mjs seed     apply database/seed.sql    (idempotent)
- *   node scripts/db.mjs reset    drop + recreate the public schema, then schema + seed
- *   node scripts/db.mjs status   list tables and row counts
+ *   node product-backend-server/scripts/db.mjs schema   apply product-backend-server/database/schema.sql  (idempotent)
+ *   node product-backend-server/scripts/db.mjs seed     apply product-backend-server/database/seed.sql    (idempotent)
+ *   node product-backend-server/scripts/db.mjs reset    drop + recreate the public schema, then schema + seed
+ *   node product-backend-server/scripts/db.mjs status   list tables and row counts
  *
  * The connection string is read from product-backend-server/.env (DATABASE_URL) so the same
  * value is used by the API, the tests and this script. Works with a local
@@ -20,11 +20,10 @@ import dotenv from 'dotenv';
 import pg from 'pg';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const rootDir = join(__dirname, '..');
-const databaseDir = join(rootDir, 'database');
+const backendDir = join(__dirname, '..');
+const databaseDir = join(backendDir, 'database');
 
-dotenv.config({ path: join(rootDir, 'product-backend-server', '.env'), quiet: true });
-dotenv.config({ path: join(rootDir, '.env'), quiet: true });
+dotenv.config({ path: join(backendDir, '.env'), quiet: true });
 
 const TABLES = [
   'roles',
@@ -47,7 +46,7 @@ function connectionString() {
   if (!url) {
     console.error(
       '\nDATABASE_URL is not set.\n' +
-        '  - local:   copy product-backend-server/.env.example to product-backend-server/.env and run `docker compose up -d db`\n' +
+        '  - local:   copy product-backend-server/.env.example to product-backend-server/.env and run `docker compose -f product-backend-server/docker-compose.yml up -d postgres`\n' +
         '  - NeonDB:  paste the pooled connection string from the Neon console\n',
     );
     process.exit(1);

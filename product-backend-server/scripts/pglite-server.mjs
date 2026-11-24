@@ -6,10 +6,10 @@
  * backend) connects to it with an ordinary `DATABASE_URL`. Use this when
  * Docker, a local PostgreSQL server or NeonDB is unavailable.
  *
- *   node scripts/pglite-server.mjs            # tcp://127.0.0.1:54329/postgres
- *   node scripts/pglite-server.mjs --port 5433 --fresh
+ *   node product-backend-server/scripts/pglite-server.mjs            # tcp://127.0.0.1:54329/postgres
+ *   node product-backend-server/scripts/pglite-server.mjs --port 5433 --fresh
  *
- * The data directory is git-ignored (`.pglite/`). Schema and seed are applied
+ * The data directory is git-ignored (`product-backend-server/.pglite/`). Schema and seed are applied
  * automatically on first start and are idempotent, so restarting is safe.
  */
 import { mkdir, readFile, rm } from 'node:fs/promises';
@@ -20,7 +20,7 @@ import { PGlite } from '@electric-sql/pglite';
 import { PGLiteSocketServer } from '@electric-sql/pglite-socket';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const root = resolve(here, '..');
+const backendDir = resolve(here, '..');
 
 const args = process.argv.slice(2);
 const flag = (name, fallback) => {
@@ -30,7 +30,7 @@ const flag = (name, fallback) => {
 
 const port = Number(flag('port', process.env.PGLITE_PORT ?? 54329));
 const host = flag('host', '127.0.0.1');
-const dataDir = resolve(root, flag('data-dir', '.pglite'));
+const dataDir = resolve(backendDir, flag('data-dir', '.pglite'));
 const fresh = args.includes('--fresh');
 
 if (fresh) {
@@ -44,9 +44,9 @@ const db = await PGlite.create({ dataDir });
 await db.waitReady;
 
 for (const file of ['schema.sql', 'seed.sql']) {
-  const sql = await readFile(resolve(root, 'database', file), 'utf8');
+  const sql = await readFile(resolve(backendDir, 'database', file), 'utf8');
   await db.exec(sql);
-  console.log(`[pglite] applied database/${file}`);
+  console.log(`[pglite] applied product-backend-server/database/${file}`);
 }
 
 const server = new PGLiteSocketServer({ db, port, host, inspect: false });

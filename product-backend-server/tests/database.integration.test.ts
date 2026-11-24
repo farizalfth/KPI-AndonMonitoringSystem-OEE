@@ -10,7 +10,8 @@ import { bootstrapTestDatabase, type TestDatabase } from './helpers/test-databas
 /**
  * End-to-end tests against a real PostgreSQL engine (PGlite by default, NeonDB
  * when `ANDON_TEST_DATABASE_URL=1`). These tests verify the actual SQL of
- * `database/schema.sql`, `database/seed.sql` and the repositories.
+ * `product-backend-server/database/schema.sql`,
+ * `product-backend-server/database/seed.sql` and the repositories.
  */
 describe('database integration', () => {
   let database: TestDatabase;

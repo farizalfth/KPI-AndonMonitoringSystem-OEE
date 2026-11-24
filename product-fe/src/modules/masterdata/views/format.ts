@@ -2,6 +2,7 @@ import { h } from 'vue';
 
 import BaseBadge from '@/components/ui/BaseBadge.vue';
 import StatusBadge from '@/components/ui/StatusBadge.vue';
+import { currentLocale, t } from '@/i18n';
 import { lookupLocal } from '@/services/local-data';
 
 /** Presentation helpers shared by every table-driven CRUD screen. */
@@ -9,7 +10,9 @@ import { lookupLocal } from '@/services/local-data';
 export function formatDateTime(value: unknown): string {
   if (!value) return '—';
   const date = new Date(String(value));
-  return Number.isNaN(date.getTime()) ? String(value) : date.toLocaleString();
+  return Number.isNaN(date.getTime())
+    ? String(value)
+    : date.toLocaleString(currentLocale.value === 'EN' ? 'en-US' : 'id-ID');
 }
 
 export function formatDate(value: unknown): string {
@@ -31,7 +34,7 @@ export function activeBadge(row: Record<string, unknown>) {
   return h(
     BaseBadge,
     { variant: row.isActive ? 'success' : 'neutral' },
-    () => (row.isActive ? 'Active' : 'Inactive'),
+    () => (row.isActive ? t('Active') : t('Inactive')),
   );
 }
 
@@ -39,7 +42,7 @@ export function plannedBadge(row: Record<string, unknown>) {
   return h(
     BaseBadge,
     { variant: row.isPlanned ? 'info' : 'warning' },
-    () => (row.isPlanned ? 'Planned' : 'Unplanned'),
+    () => (row.isPlanned ? t('Planned') : t('Unplanned')),
   );
 }
 
@@ -49,7 +52,7 @@ export function statusBadge(row: Record<string, unknown>) {
 }
 
 export function booleanBadge(row: Record<string, unknown>, key = 'isActive') {
-  return h(BaseBadge, { variant: row[key] ? 'success' : 'neutral' }, () => (row[key] ? 'Yes' : 'No'));
+  return h(BaseBadge, { variant: row[key] ? 'success' : 'neutral' }, () => (row[key] ? t('Yes') : t('No')));
 }
 
 type BadgeVariant = 'success' | 'warning' | 'danger' | 'info' | 'neutral';

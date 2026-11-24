@@ -19,7 +19,7 @@
 --      The values MUST stay in sync with `shared/src/constants/enums.ts`.
 --    * Money/quantity are integers, ratios are NUMERIC(7,4) in range 0..1.
 --
---  Apply with:  npm run db:schema     (see database/README.md)
+--  Apply with:  npm run db:schema     (see product-backend-server/database/README.md)
 -- =============================================================================
 
 BEGIN;

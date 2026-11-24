@@ -9,7 +9,7 @@ menabrak saat merge.
 | Anggota      | Backend                      | Frontend                                      | Database                                   |
 | ------------ | ---------------------------- | --------------------------------------------- | ------------------------------------------ |
 | **Member 1** | `auth`, `masterdata`         | shell, login, dashboard, 8 halaman masterdata | review `schema.sql`                        |
-| **Member 2** | `analytics`, `oee`           | halaman analytics + grafik                    | `schema.sql`, `seed.sql`, `scripts/db.mjs` |
+| **Member 2** | `analytics`, `oee`           | halaman analytics + grafik                    | `schema.sql`, `seed.sql`, `product-backend-server/scripts/db.mjs` |
 | **Member 3** | `andon`, `websocket`, `mqtt` | Andon board (Socket.IO)                       | review query agregasi                      |
 | **Member 4** | `workorder`, `production`    | operator playground                           | review FK transaksi                        |
 
@@ -78,7 +78,7 @@ docs(api): document /api/andon/machines/:id/status
 - Topik MQTT dan nama event Socket.IO.
 
 Perubahan kontrak = PR terpisah yang memperbarui `shared/`, `docs/api.md`,
-`database/schema.sql` (bila perlu), dan seluruh konsumennya sekaligus.
+`product-backend-server/database/schema.sql` (bila perlu), dan seluruh konsumennya sekaligus.
 
 ## 6. Standar kode
 

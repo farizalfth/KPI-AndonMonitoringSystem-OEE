@@ -65,7 +65,7 @@ Neon already terminates TLS, so `DB_SSL=true` is used with
 ### Option B — local PostgreSQL via docker compose
 
 ```bash
-docker compose up -d db          # PostgreSQL 16 on localhost:5432
+docker compose -f product-backend-server/docker-compose.yml up -d postgres   # PostgreSQL 16 on localhost:5432
 cp product-backend-server/.env.example product-backend-server/.env
 npm run db:schema && npm run db:seed
 ```

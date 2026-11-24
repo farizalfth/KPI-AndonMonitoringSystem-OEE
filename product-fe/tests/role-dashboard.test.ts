@@ -15,6 +15,7 @@ import { createPinia, setActivePinia } from 'pinia';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import DashboardView from '@/views/DashboardView.vue';
+import { setLocale } from '@/i18n';
 import { getRoleHome } from '@/services/dashboard';
 import { useAuthStore } from '@/stores/auth';
 
@@ -137,6 +138,7 @@ function userFor(roleCode: RoleCode): AuthenticatedUser {
 
 describe('role-specific landing pages', () => {
   beforeEach(() => {
+    setLocale('EN');
     vi.clearAllMocks();
   });
 
@@ -183,7 +185,7 @@ describe('role-specific landing pages', () => {
     await flushPromises();
 
     expect(wrapper.text()).not.toContain('Kelola pengguna');
-    expect(wrapper.text()).toContain('Catat event produksi');
+    expect(wrapper.text()).toContain('Log production event');
     expect(PERMISSIONS.USERS_MANAGE).toBe('users:manage');
 
     wrapper.unmount();

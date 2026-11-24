@@ -5,6 +5,7 @@ import { defineStore } from 'pinia';
 import { computed, ref } from 'vue';
 
 import { getOne, post } from '@/services/api';
+import { t } from '@/i18n';
 import { ApiError } from '@/services/api-error';
 import { markServerOffline, markServerOnline } from '@/services/resource';
 import { readAccessToken, writeAccessToken } from '@/services/token-storage';
@@ -88,7 +89,7 @@ export const useAuthStore = defineStore('auth', () => {
         return;
       }
       if (error instanceof ApiError) throw error;
-      throw new ApiError('Login failed', 'UNKNOWN', 0);
+      throw new ApiError(t('Login failed'), 'UNKNOWN', 0);
     } finally {
       loading.value = false;
     }

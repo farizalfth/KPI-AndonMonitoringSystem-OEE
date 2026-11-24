@@ -2,6 +2,7 @@ import { createPinia } from 'pinia';
 import { createApp } from 'vue';
 
 import App from '@/App.vue';
+import { initLocale } from '@/i18n';
 import router from '@/router';
 import { setUnauthorizedHandler } from '@/services/api';
 import { useAuthStore } from '@/stores/auth';
@@ -13,6 +14,7 @@ const pinia = createPinia();
 
 app.use(pinia);
 app.use(router);
+initLocale();
 
 // A 401 from any request tears the session down once, then sends the user to
 // the login page with the current location preserved.

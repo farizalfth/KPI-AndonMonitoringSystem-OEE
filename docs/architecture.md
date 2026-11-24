@@ -28,9 +28,11 @@ petunjuk kerja tim ada di [`collaboration.md`](collaboration.md).
 ```
 shared/    @andon/shared  -> enum, permission, DTO, kontrak MQTT/Socket.IO
 product-backend-server/   Express 4 + TS (CommonJS) + pg + zod + pino + jsonwebtoken
+  database/  schema.sql + seed.sql (idempotent)
+  scripts/   db.mjs (schema | seed | reset | status)
+  docker-compose.yml  PostgreSQL 16 lokal
 product-fe/  Vue 3 + Vite + TS + Tailwind + Pinia + vue-router + axios + Chart.js
-database/  schema.sql + seed.sql (idempotent)
-scripts/   db.mjs (schema | seed | reset | status)
+vercel.json  konfigurasi deploy SPA untuk product-fe
 docs/      api.md, architecture.md, database.md, collaboration.md
 ```
 
@@ -38,7 +40,8 @@ docs/      api.md, architecture.md, database.md, collaboration.md
 
 - `src/constants/enums.ts` — `MACHINE_STATUSES`, `WORK_ORDER_STATUSES`,
   `PRODUCTION_EVENT_TYPES`, `DEFECT_CODES`, `ABNORMALITY_CATEGORIES`, `OEE_*`.
-  Nilai ini harus identik dengan `CHECK` constraint di `database/schema.sql`.
+   Nilai ini harus identik dengan `CHECK` constraint di
+   `product-backend-server/database/schema.sql`.
 - `src/constants/permissions.ts` — matriks `ROLE_PERMISSIONS` +
   `permissionsForRole()`. Backend memanggil fungsi yang sama saat memverifikasi
   token, sehingga tidak ada daftar permission yang berbeda di dua tempat.

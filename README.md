@@ -113,7 +113,7 @@ node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
 
 ### No Docker? Run PostgreSQL in-process
 
-`scripts/pglite-server.mjs` boots [PGlite](https://pglite.dev) (PostgreSQL
+`product-backend-server/scripts/pglite-server.mjs` boots [PGlite](https://pglite.dev) (PostgreSQL
 compiled to WebAssembly) and serves it over the PostgreSQL wire protocol, so the
 backend connects to it with an ordinary `DATABASE_URL`. Nothing to install and no
 external account:
@@ -129,14 +129,14 @@ DB_SSL=false
 ```
 
 Leave it running in its own terminal and start the app with `npm run dev`. The
-data directory is `.pglite/` (git-ignored); `npm run db:server -- --fresh`
+data directory is `product-backend-server/.pglite/` (git-ignored); `npm run db:server -- --fresh`
 starts over from an empty database. The integration tests use the same engine
 in-process, so behaviour matches what you develop against.
 
 With Docker instead:
 
 ```bash
-docker compose up -d postgres   # schema + seed are mounted as init scripts
+docker compose -f product-backend-server/docker-compose.yml up -d postgres   # schema + seed are mounted as init scripts
 ```
 
 ### Demo accounts
@@ -161,15 +161,17 @@ docker compose up -d postgres   # schema + seed are mounted as init scripts
 │   ├── src/models/       generic repository + user model
 │   ├── src/modules/      auth, masterdata (+ users)
 │   ├── src/mqtt/         MQTT contract + consumer (Phase 4)
-│   └── src/websocket/    Socket.IO contract + gateway (Phase 5)
+│   ├── src/websocket/    Socket.IO contract + gateway (Phase 5)
+│   ├── database/         schema.sql (13 tables), seed.sql, structure notes
+│   ├── scripts/          db.mjs — schema | seed | reset | status; pglite-server.mjs — local DB
+│   └── docker-compose.yml   local PostgreSQL 16
 ├── product-fe/    Vue 3 + Vite application
 │   ├── src/components/   reusable UI (DataTable, BaseModal, StatusBadge, …)
 │   ├── src/modules/      feature folders (masterdata + placeholders per owner)
 │   ├── src/services/     axios instance, ApiError, token storage, REST paths
 │   ├── src/stores/       Pinia auth store
 │   └── src/views/        Login, Dashboard, Forbidden, NotFound, Placeholder
-├── database/    schema.sql (13 tables), seed.sql, structure notes
-├── scripts/     db.mjs — schema | seed | reset | status; pglite-server.mjs — local DB
+├── vercel.json  SPA deployment config for product-fe
 └── docs/        api.md, architecture.md, database.md, collaboration.md
 ```
 

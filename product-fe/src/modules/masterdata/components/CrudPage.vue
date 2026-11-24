@@ -6,6 +6,7 @@ import BaseModal from '@/components/ui/BaseModal.vue';
 import DataTable from '@/components/ui/DataTable.vue';
 import NavIcon from '@/components/ui/NavIcon.vue';
 import PageHeader from '@/components/ui/PageHeader.vue';
+import { t } from '@/i18n';
 import FormField from '@/modules/masterdata/components/FormField.vue';
 import type { CrudPageProps, FieldConfig, FieldValue, SelectSource } from '@/modules/masterdata/types';
 import { ApiError } from '@/services/api';
@@ -90,7 +91,7 @@ async function fetchRows(): Promise<void> {
     rows.value = result.data;
     meta.value = result.meta;
   } catch (caught) {
-    error.value = caught instanceof ApiError ? caught.message : 'Failed to load records.';
+    error.value = caught instanceof ApiError ? caught.message : t('Failed to load records.');
     rows.value = [];
     meta.value = null;
   } finally {
@@ -166,15 +167,15 @@ function validate(): boolean {
     const value = values.value[field.key];
 
     if (field.type === 'checkbox') {
-      if (field.required && !value) errors[field.key] = `${field.label} must be enabled`;
+      if (field.required && !value) errors[field.key] = `${t(String(field.label))} ${t('must be enabled')}`;
       continue;
     }
     if (field.required && (value === '' || value === null || value === undefined)) {
-      errors[field.key] = `${field.label} is required`;
+      errors[field.key] = `${t(String(field.label))} ${t('is required')}`;
       continue;
     }
     if (field.type === 'number' && value !== '' && value !== null && Number.isNaN(Number(value))) {
-      errors[field.key] = `${field.label} must be a number`;
+      errors[field.key] = `${t(String(field.label))} ${t('must be a number')}`;
     }
   }
   fieldErrors.value = errors;
@@ -212,7 +213,7 @@ async function save(): Promise<void> {
     formOpen.value = false;
     await fetchRows();
   } catch (caught) {
-    formError.value = caught instanceof ApiError ? caught.message : 'Failed to save the record.';
+    formError.value = caught instanceof ApiError ? caught.message : t('Failed to save the record.');
   } finally {
     saving.value = false;
   }
@@ -228,7 +229,7 @@ async function confirmDelete(): Promise<void> {
     if (rows.value.length === 1 && page.value > 1) page.value -= 1;
     else await fetchRows();
   } catch (caught) {
-    error.value = caught instanceof ApiError ? caught.message : 'Failed to delete the record.';
+    error.value = caught instanceof ApiError ? caught.message : t('Failed to delete the record.');
     confirmOpen.value = false;
   } finally {
     deletingBusy.value = false;
@@ -238,7 +239,7 @@ async function confirmDelete(): Promise<void> {
 
 <template>
   <section>
-    <PageHeader :title="props.title" :description="props.description">
+    <PageHeader :title="t(props.title)" :description="props.description ? t(props.description) : undefined">
       <template #actions>
         <div class="relative">
           <span class="text-muted pointer-events-none absolute left-2.5 top-2.5">
@@ -248,13 +249,13 @@ async function confirmDelete(): Promise<void> {
             v-model="search"
             class="field-input w-56 pl-8"
             type="search"
-            placeholder="Search…"
-            aria-label="Search records"
+            :placeholder="t('Search…')"
+            :aria-label="t('Search records')"
           />
         </div>
         <button v-if="props.canWrite" class="btn-primary" type="button" @click="openCreate">
           <NavIcon name="plus" size="h-4 w-4" />
-          {{ props.createLabel ?? 'New' }}
+          {{ t(props.createLabel ?? 'New') }}
         </button>
       </template>
     </PageHeader>
@@ -267,7 +268,7 @@ async function confirmDelete(): Promise<void> {
       :loading="loading"
       :error="error"
       :can-write="props.canWrite"
-      empty-text="No records match the current filters."
+      :empty-text="t('No records match the current filters.')"
       @update:limit="limit = $event"
       @page="page = $event"
       @edit="openEdit"
@@ -276,15 +277,15 @@ async function confirmDelete(): Promise<void> {
 
     <BaseModal
       :open="formOpen"
-      :title="editing ? `Edit ${singular()}` : `New ${singular()}`"
-      :description="editing ? 'Changes apply to every future transaction.' : 'Fields marked * are required.'"
+      :title="editing ? `${t('Edit')} ${singular()}` : `${t('New')} ${singular()}`"
+      :description="editing ? t('Changes apply to every future transaction.') : t('Fields marked * are required.')"
       :busy="saving"
       @close="formOpen = false"
     >
       <template #footer>
-        <button class="btn-secondary" type="button" :disabled="saving" @click="formOpen = false">Cancel</button>
+        <button class="btn-secondary" type="button" :disabled="saving" @click="formOpen = false">{{ t('Cancel') }}</button>
         <button class="btn-primary" type="button" :disabled="saving" @click="save">
-          {{ saving ? 'Saving…' : 'Save' }}
+          {{ saving ? t('Saving…') : t('Save') }}
         </button>
       </template>
 
@@ -308,19 +309,19 @@ async function confirmDelete(): Promise<void> {
 
     <BaseModal
       :open="confirmOpen"
-      title="Delete record"
-      description="This action cannot be undone. Records referenced by other data are rejected by the server."
+      :title="t('Delete record')"
+      :description="t('This action cannot be undone. Records referenced by other data are rejected by the server.')"
       :busy="deletingBusy"
       @close="confirmOpen = false"
     >
       <p class="text-muted text-sm">
-        Delete
+        {{ t('Delete') }}
         <span class="font-semibold">{{ String(deleting?.[props.columns[0]?.key ?? 'id'] ?? '') }}</span>?
       </p>
       <template #footer>
-        <button class="btn-secondary" type="button" :disabled="deletingBusy" @click="confirmOpen = false">Cancel</button>
+        <button class="btn-secondary" type="button" :disabled="deletingBusy" @click="confirmOpen = false">{{ t('Cancel') }}</button>
         <button class="btn-danger" type="button" :disabled="deletingBusy" @click="confirmDelete">
-          {{ deletingBusy ? 'Deleting…' : 'Delete' }}
+          {{ deletingBusy ? t('Deleting…') : t('Delete') }}
         </button>
       </template>
     </BaseModal>

@@ -2,6 +2,7 @@
 import { ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 
+import { t } from '@/i18n';
 import { ApiError } from '@/services/api-error';
 import { useAuthStore } from '@/stores/auth';
 
@@ -24,7 +25,7 @@ async function submit(): Promise<void> {
   error.value = null;
 
   if (!email.value || !password.value) {
-    error.value = 'Enter both email and password.';
+    error.value = t('Enter both email and password.');
     return;
   }
 
@@ -39,7 +40,7 @@ async function submit(): Promise<void> {
     error.value =
       caught instanceof ApiError
         ? caught.message
-        : 'Sign in failed. Check your connection and try again.';
+        : t('Sign in failed. Check your connection and try again.');
   }
 }
 
@@ -57,35 +58,35 @@ function useDemoAccount(demoEmail: string): void {
         <div class="flex items-center gap-3">
           <span class="flex h-10 w-10 items-center justify-center rounded bg-brand-600 text-lg font-bold text-white">A</span>
           <div>
-            <p class="text-sm font-semibold text-white">Andon Monitoring System</p>
-            <p class="text-xs">OEE &amp; production analytics</p>
+            <p class="text-sm font-semibold text-white">{{ t('Andon Monitoring System') }}</p>
+            <p class="text-xs">{{ t('OEE & production analytics') }}</p>
           </div>
         </div>
 
         <ul class="mt-10 space-y-4 text-sm">
           <li class="flex gap-3">
             <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-emerald-400" />
-            Live machine status on the Andon board, fed by MQTT from the shop floor.
+            {{ t('Live machine status on the Andon board, fed by MQTT from the shop floor.') }}
           </li>
           <li class="flex gap-3">
             <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-brand-400" />
-            Availability, performance and quality calculated from one auditable log.
+            {{ t('Availability, performance and quality calculated from one auditable log.') }}
           </li>
           <li class="flex gap-3">
             <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-amber-400" />
-            Work orders, downtime reasons and defect codes in a single source of truth.
+            {{ t('Work orders, downtime reasons and defect codes in a single source of truth.') }}
           </li>
         </ul>
       </div>
 
       <!-- Form panel -->
       <div class="p-8 sm:p-10">
-        <h1 class="text-body text-xl font-semibold">Sign in</h1>
-        <p class="text-muted mt-1 text-sm">Use your plant account to continue.</p>
+        <h1 class="text-body text-xl font-semibold">{{ t('Sign in') }}</h1>
+        <p class="text-muted mt-1 text-sm">{{ t('Use your plant account to continue.') }}</p>
 
         <form class="mt-6 space-y-4" @submit.prevent="submit">
           <div>
-            <label class="field-label" for="email">Email</label>
+            <label class="field-label" for="email">{{ t('Email') }}</label>
             <input
               id="email"
               v-model="email"
@@ -93,12 +94,12 @@ function useDemoAccount(demoEmail: string): void {
               type="email"
               autocomplete="username"
               required
-              placeholder="you@example.com"
+              :placeholder="t('you@example.com')"
             />
           </div>
 
           <div>
-            <label class="field-label" for="password">Password</label>
+            <label class="field-label" for="password">{{ t('Password') }}</label>
             <div class="relative">
               <input
                 id="password"
@@ -107,14 +108,14 @@ function useDemoAccount(demoEmail: string): void {
                 :type="showPassword ? 'text' : 'password'"
                 autocomplete="current-password"
                 required
-                placeholder="••••••••"
+                :placeholder="t('••••••••')"
               />
               <button
                 class="hover-surface text-muted absolute right-2 top-1.5 rounded px-2 py-1 text-xs font-medium"
                 type="button"
                 @click="showPassword = !showPassword"
               >
-                {{ showPassword ? 'Hide' : 'Show' }}
+                {{ showPassword ? t('Hide') : t('Show') }}
               </button>
             </div>
           </div>
@@ -122,12 +123,12 @@ function useDemoAccount(demoEmail: string): void {
           <p v-if="error" class="error-surface rounded-md px-3 py-2 text-sm">{{ error }}</p>
 
           <button class="btn-primary w-full" type="submit" :disabled="auth.loading">
-            {{ auth.loading ? 'Signing in…' : 'Sign in' }}
+            {{ auth.loading ? t('Signing in…') : t('Sign in') }}
           </button>
         </form>
 
         <div class="border-soft mt-8 border-t pt-4">
-          <p class="text-muted text-xs font-semibold uppercase tracking-wide">Demo accounts (Password123!)</p>
+          <p class="text-muted text-xs font-semibold uppercase tracking-wide">{{ t('Demo accounts (Password123!)') }}</p>
           <ul class="mt-2 space-y-1">
             <li v-for="account in DEMO_ACCOUNTS" :key="account.email">
               <button
@@ -135,14 +136,13 @@ function useDemoAccount(demoEmail: string): void {
                 type="button"
                 @click="useDemoAccount(account.email)"
               >
-                <span>{{ account.role }}</span>
+                <span>{{ t(account.role) }}</span>
                 <span class="text-muted font-mono text-xs">{{ account.email }}</span>
               </button>
             </li>
           </ul>
           <p class="text-muted mt-3 text-xs leading-relaxed">
-            Backend unreachable? Any credentials open a local demo session with dummy data stored in this
-            browser, so every screen (and its CRUD) still works.
+            {{ t('Backend unreachable? Any credentials open a local demo session with dummy data stored in this browser, so every screen (and its CRUD) still works.') }}
           </p>
         </div>
       </div>

@@ -2,6 +2,8 @@
 import type { PaginationMeta } from '@andon/shared';
 import { computed } from 'vue';
 
+import { t } from '@/i18n';
+
 const props = defineProps<{ meta: PaginationMeta | null; limit: number }>();
 const emit = defineEmits<{ 'update:limit': [number]; change: [number] }>();
 
@@ -22,13 +24,13 @@ const pages = computed<number[]>(() => {
 <template>
   <div class="border-soft text-muted flex flex-wrap items-center justify-between gap-3 border-t px-4 py-3 text-sm">
     <p>
-      Showing <span class="font-medium">{{ from }}</span>–<span class="font-medium">{{ to }}</span> of
-      <span class="font-medium">{{ meta?.total ?? 0 }}</span>
+      {{ t('Showing ') }}<span class="font-medium">{{ from }}</span>–<span class="font-medium">{{ to }}</span>
+      {{ t(' of ') }}<span class="font-medium">{{ meta?.total ?? 0 }}</span>
     </p>
 
     <div class="flex items-center gap-2">
       <label class="text-muted flex items-center gap-1 text-xs">
-        Rows
+        {{ t('Rows') }}
         <select
           class="text-body border-soft surface rounded-md border px-1.5 py-1 text-xs"
           :value="limit"
@@ -45,7 +47,7 @@ const pages = computed<number[]>(() => {
           :disabled="!meta || meta.page <= 1"
           @click="emit('change', (meta?.page ?? 1) - 1)"
         >
-          Prev
+          {{ t('Prev') }}
         </button>
         <button
           v-for="page in pages"
@@ -63,7 +65,7 @@ const pages = computed<number[]>(() => {
           :disabled="!meta || meta.page >= meta.totalPages"
           @click="emit('change', (meta?.page ?? 1) + 1)"
         >
-          Next
+          {{ t('Next') }}
         </button>
       </div>
     </div>

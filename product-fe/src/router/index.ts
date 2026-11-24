@@ -1,7 +1,9 @@
 import type { Permission } from '@andon/shared';
 
+import { watch } from 'vue';
 import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router';
 
+import { currentLocale, t } from '@/i18n';
 import { useAuthStore } from '@/stores/auth';
 
 declare module 'vue-router' {
@@ -169,9 +171,16 @@ router.beforeEach(async (to) => {
   return true;
 });
 
+function documentTitle(title?: string): string {
+  return title ? `${t(title)} · ${t('Andon OEE')}` : t('Andon Monitoring System & OEE');
+}
+
 router.afterEach((to) => {
-  const title = to.meta.title ? `${to.meta.title} · Andon OEE` : 'Andon Monitoring System & OEE';
-  document.title = title;
+  document.title = documentTitle(to.meta.title);
+});
+
+watch(currentLocale, () => {
+  document.title = documentTitle(router.currentRoute.value.meta.title);
 });
 
 export default router;

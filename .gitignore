@@ -36,8 +36,8 @@ coverage/
 # OS
 Thumbs.db
 
-# Local database volume (docker-compose)
-pgdata/
-mosquitto-data/
-# Local PGlite dev database (scripts/pglite-server.mjs)
-.pglite/
+# Local database volume (docker-compose, in product-backend-server/)
+product-backend-server/pgdata/
+product-backend-server/mosquitto-data/
+# Local PGlite dev database (product-backend-server/scripts/pglite-server.mjs)
+product-backend-server/.pglite/

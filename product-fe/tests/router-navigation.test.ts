@@ -3,9 +3,10 @@ import type { AuthenticatedUser } from '@andon/shared';
 import { flushPromises, mount } from '@vue/test-utils';
 import { PERMISSIONS } from '@andon/shared';
 import { createPinia, setActivePinia } from 'pinia';
-import { describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import App from '@/App.vue';
+import { setLocale } from '@/i18n';
 import router from '@/router';
 import { useAuthStore } from '@/stores/auth';
 
@@ -26,6 +27,10 @@ const user: AuthenticatedUser = {
 Object.defineProperty(window, 'scrollTo', { configurable: true, value: () => undefined });
 
 describe('sidebar navigation', () => {
+  beforeEach(() => {
+    setLocale('EN');
+  });
+
   it('moves from Setup to Reports and Operations without a page reload', async () => {
     const pinia = createPinia();
     setActivePinia(pinia);
@@ -52,9 +57,9 @@ describe('sidebar navigation', () => {
     expect(router.currentRoute.value.name).toBe('performance');
     expect(wrapper.text()).toContain('Production Performance');
 
-    await clickSidebar('Andon Monitoring', '/andon');
+    await clickSidebar('Monitor DCS Signal', '/andon');
     expect(router.currentRoute.value.name).toBe('andon');
-    expect(wrapper.text()).toContain('Andon Monitoring');
+    expect(wrapper.text()).toContain('Monitor DCS Signal');
 
     wrapper.unmount();
   });

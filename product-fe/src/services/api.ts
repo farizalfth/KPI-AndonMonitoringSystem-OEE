@@ -8,6 +8,7 @@ import axios, {
   type InternalAxiosRequestConfig,
 } from 'axios';
 
+import { t } from '@/i18n';
 import { ApiError } from '@/services/api-error';
 import { readAccessToken, writeAccessToken } from '@/services/token-storage';
 
@@ -61,8 +62,8 @@ http.interceptors.response.use(
       return Promise.reject(
         new ApiError(
           error.code === 'ECONNABORTED'
-            ? 'The server took too long to respond.'
-            : 'Cannot reach the server. Is the backend running?',
+            ? t('The server took too long to respond.')
+            : t('Cannot reach the server. Is the backend running?'),
           error.code === 'ECONNABORTED' ? 'TIMEOUT' : 'NETWORK_ERROR',
           0,
           { httpStatus: status },
