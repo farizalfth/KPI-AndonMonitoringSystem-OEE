@@ -12,15 +12,15 @@ const auth = useAuthStore();
 
 const columns: TableColumn[] = [
   { key: 'code', label: 'Code' },
-  { key: 'name', label: 'Name' },
-  { key: 'category', label: 'Category' },
+  { key: 'name', label: 'Abnormality Reason' },
+  { key: 'category', label: 'Abnormality Category' },
   { key: 'isPlanned', label: 'Planned', cell: plannedBadge },
-  { key: 'defaultDurationMinutes', label: 'Default (min)', align: 'right', cell: (row) => formatNumber(row.defaultDurationMinutes, 0) },
+  { key: 'defaultDurationMinutes', label: 'Standard Max. Solving (min)', align: 'right', cell: (row) => formatNumber(row.defaultDurationMinutes, 0) },
   { key: 'isActive', label: 'Enabled', cell: activeBadge },
 ];
 
 const config: CrudPageProps = {
-  title: 'Abnormalities',
+  title: 'Abnormality',
   description: 'Reason codes used by the operator module when reporting downtime. Unplanned entries stop the machine.',
   resource: 'abnormalities',
   columns,
@@ -29,10 +29,10 @@ const config: CrudPageProps = {
   createLabel: 'New abnormality',
   fields: [
     { key: 'code', label: 'Code', type: 'text', required: true, createOnly: true, placeholder: 'ABN-MATL' },
-    { key: 'name', label: 'Name', type: 'text', required: true, placeholder: 'Material starvation' },
+    { key: 'name', label: 'Abnormality Reason', type: 'text', required: true, placeholder: 'Material starvation' },
     {
       key: 'category',
-      label: 'Category',
+      label: 'Abnormality Category',
       type: 'select',
       required: true,
       defaultValue: 'OTHER',
@@ -41,7 +41,7 @@ const config: CrudPageProps = {
     { key: 'isPlanned', label: 'Planned downtime', type: 'checkbox', defaultValue: false },
     {
       key: 'defaultDurationMinutes',
-      label: 'Default duration (minutes)',
+      label: 'Standard Max. Solving (minutes)',
       type: 'number',
       step: '1',
       min: 1,

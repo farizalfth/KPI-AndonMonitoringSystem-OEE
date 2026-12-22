@@ -11,8 +11,10 @@ import { activeBadge, formatNumber } from './format';
 const auth = useAuthStore();
 
 const columns: TableColumn[] = [
-  { key: 'code', label: 'Code' },
-  { key: 'name', label: 'Name' },
+  { key: 'code', label: 'Shift Number' },
+  { key: 'name', label: 'Shift Name' },
+  { key: 'area', label: 'Area Name' },
+  { key: 'description', label: 'Shift Type' },
   { key: 'startTime', label: 'Start' },
   { key: 'endTime', label: 'End' },
   { key: 'plannedMinutes', label: 'Planned (min)', align: 'right', cell: (row) => formatNumber(row.plannedMinutes, 0) },
@@ -20,18 +22,20 @@ const columns: TableColumn[] = [
 ];
 
 const config: CrudPageProps = {
-  title: 'Shifts',
-  description: 'Shift windows drive planned production time, which is the denominator of OEE availability.',
+  title: 'Shift Production',
+  description: 'Shift production master from the portal. Shift windows drive planned production time for OEE availability.',
   resource: 'shifts',
   columns,
   defaultSortBy: 'code',
   canWrite: auth.hasPermission(PERMISSIONS.MASTERDATA_WRITE),
-  createLabel: 'New shift',
+  createLabel: 'New shift production',
   fields: [
-    { key: 'code', label: 'Code', type: 'text', required: true, createOnly: true, placeholder: 'SHIFT-B' },
-    { key: 'name', label: 'Name', type: 'text', required: true, placeholder: 'Shift B' },
-    { key: 'startTime', label: 'Start time', type: 'text', required: true, placeholder: '14:00', hint: '24-hour HH:MM.' },
-    { key: 'endTime', label: 'End time', type: 'text', required: true, placeholder: '22:00', hint: '24-hour HH:MM.' },
+    { key: 'code', label: 'Shift Number', type: 'text', required: true, createOnly: true, placeholder: 'SHIFT-1' },
+    { key: 'name', label: 'Shift Name', type: 'text', required: true, placeholder: 'Day Shift' },
+    { key: 'area', label: 'Area Name', type: 'text', placeholder: 'JMP RR WAREHOUSE' },
+    { key: 'description', label: 'Shift Type', type: 'text', placeholder: 'Regular Shift' },
+    { key: 'startTime', label: 'Start time', type: 'text', required: true, placeholder: '08:15', hint: '24-hour HH:MM.' },
+    { key: 'endTime', label: 'End time', type: 'text', required: true, placeholder: '16:15', hint: '24-hour HH:MM.' },
     {
       key: 'plannedMinutes',
       label: 'Planned minutes',
@@ -42,7 +46,6 @@ const config: CrudPageProps = {
       defaultValue: 480,
       hint: 'Net of breaks; defaults to 480.',
     },
-    { key: 'description', label: 'Description', type: 'textarea' },
     { key: 'isActive', label: 'Shift is enabled', type: 'checkbox', defaultValue: true },
   ],
 };

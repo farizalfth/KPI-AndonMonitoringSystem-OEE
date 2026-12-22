@@ -19,7 +19,7 @@ const columns: TableColumn[] = [
 ];
 
 const config: CrudPageProps = {
-  title: 'Roles',
+  title: 'Role',
   description: 'Roles map to the permission matrix in @andon/shared. The code cannot be changed after creation.',
   resource: 'roles',
   columns,

@@ -2,6 +2,7 @@ import type { PaginationMeta } from '@andon/shared';
 import { MAX_PAGE_SIZE } from '@andon/shared';
 
 import { ApiError } from '@/services/api-error';
+import { PORTAL_SEEDS } from '@/services/portal-seed';
 
 /**
  * In-memory "database" that lives in the browser.
@@ -28,6 +29,7 @@ export const LOCAL_PATHS = new Set<string>([
   '/production-logs',
   '/andon-events',
   '/kpi-snapshots',
+  ...Object.keys(PORTAL_SEEDS),
 ]);
 
 const STORAGE_PREFIX = 'andon:demo-data:v1:';
@@ -844,5 +846,7 @@ const SEEDS: Record<string, () => LocalRow[]> = {
 
 function seedsFor(path: string): LocalRow[] {
   const factory = SEEDS[path];
-  return factory ? clone(factory()) : [];
+  if (factory) return clone(factory());
+  const portal = PORTAL_SEEDS[path];
+  return portal ? clone(portal) : [];
 }

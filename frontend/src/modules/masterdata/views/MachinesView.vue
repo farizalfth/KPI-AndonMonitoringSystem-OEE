@@ -11,26 +11,26 @@ import { activeBadge, formatNumber, statusBadge } from './format';
 const auth = useAuthStore();
 
 const columns: TableColumn[] = [
-  { key: 'code', label: 'Code' },
-  { key: 'name', label: 'Name' },
-  { key: 'area', label: 'Area' },
+  { key: 'code', label: 'Machine Number' },
+  { key: 'name', label: 'Machine Name' },
+  { key: 'area', label: 'Area Name' },
   { key: 'defaultCycleTime', label: 'Default cycle (s)', align: 'right', cell: (row) => formatNumber(row.defaultCycleTime) },
   { key: 'status', label: 'Live status', cell: statusBadge },
   { key: 'isActive', label: 'Enabled', cell: activeBadge },
 ];
 
 const config: CrudPageProps = {
-  title: 'Machines',
-  description: 'Machines referenced by work orders and production logs. Status is written by the operator module, not here.',
+  title: 'Machine',
+  description: 'Machine master referenced by work orders and production logs. Status is written by the operator module.',
   resource: 'machines',
   columns,
   defaultSortBy: 'code',
   canWrite: auth.hasPermission(PERMISSIONS.MASTERDATA_WRITE),
   createLabel: 'New machine',
   fields: [
-    { key: 'code', label: 'Code', type: 'text', required: true, createOnly: true, placeholder: 'MC-004' },
-    { key: 'name', label: 'Name', type: 'text', required: true, placeholder: 'Injection Moulding 4' },
-    { key: 'area', label: 'Area', type: 'text', placeholder: 'Line A' },
+    { key: 'code', label: 'Machine Number', type: 'text', required: true, createOnly: true, placeholder: 'MC-004' },
+    { key: 'name', label: 'Machine Name', type: 'text', required: true, placeholder: 'Injection Moulding 4' },
+    { key: 'area', label: 'Area Name', type: 'text', placeholder: 'Line A' },
     {
       key: 'defaultCycleTime',
       label: 'Default cycle time (seconds)',
@@ -39,7 +39,7 @@ const config: CrudPageProps = {
       min: 0,
       hint: 'Fallback when a production setup has no ideal cycle time.',
     },
-    { key: 'description', label: 'Description', type: 'textarea' },
+    { key: 'description', label: 'Additional Information', type: 'textarea' },
     { key: 'isActive', label: 'Machine is enabled', type: 'checkbox', defaultValue: true },
   ],
 };

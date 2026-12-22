@@ -1,9 +1,7 @@
 import type { Config } from 'tailwindcss';
 
 /**
- * Industrial dashboard palette: neutral slate surfaces, a single blue accent and
- * four restrained status colours (running / idle / down / setup). Colours are
- * also encoded as text/border variants so the UI never relies on colour alone.
+ * Palette matched to the DCS Injection dashboard (injectionsugity.pages.dev).
  */
 export default {
   content: ['./index.html', './src/**/*.{vue,ts}'],
@@ -11,17 +9,22 @@ export default {
     extend: {
       colors: {
         brand: {
-          50: '#eff6ff',
-          100: '#dbeafe',
-          200: '#bfdbfe',
-          300: '#93c5fd',
-          400: '#60a5fa',
-          500: '#3b82f6',
-          600: '#2563eb',
-          700: '#1d4ed8',
-          800: '#1e40af',
-          900: '#1e3a8a',
+          50: '#f0fdf4',
+          100: '#dcfce7',
+          200: '#bbf7d0',
+          300: '#86efac',
+          400: '#4ade80',
+          500: '#16a34a',
+          600: '#15803D',
+          700: '#137333',
+          800: '#166534',
+          900: '#14532d',
         },
+        ink: '#0F1B2D',
+        sub: '#5A6B85',
+        line: '#E3E9F1',
+        panel: '#F4F7FB',
+        ground: '#EEF2F7',
         status: {
           running: '#16a34a',
           idle: '#64748b',
@@ -34,7 +37,8 @@ export default {
         mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
       },
       boxShadow: {
-        card: '0 1px 2px 0 rgb(15 23 42 / 0.06), 0 1px 3px 0 rgb(15 23 42 / 0.1)',
+        card: '0 1px 3px rgba(15,27,45,.05)',
+        panel: '0 1px 3px rgba(15,27,45,.05)',
       },
     },
   },

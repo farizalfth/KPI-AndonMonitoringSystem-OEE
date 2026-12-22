@@ -6,13 +6,26 @@ import { useAuthStore } from '@/stores/auth';
 
 declare module 'vue-router' {
   interface RouteMeta {
-    /** Permission required to enter the route. */
     permissions?: Permission[];
-    /** Route reachable without a session. */
     public?: boolean;
     title?: string;
   }
 }
+
+const portal = (path: string, resource: string, title: string, description?: string): RouteRecordRaw => ({
+  path,
+  name: `masterdata.${resource}`,
+  component: () => import('@/modules/masterdata/views/PortalCrudView.vue'),
+  props: { resource, title, description },
+  meta: { title, permissions: ['masterdata:read'] },
+});
+
+const info = (path: string, title: string): RouteRecordRaw => ({
+  path,
+  name: `info.${path.replace(/[^a-z]+/gi, '.')}`,
+  component: () => import('@/views/PortalInfoView.vue'),
+  meta: { title, permissions: ['masterdata:read'] },
+});
 
 const routes: RouteRecordRaw[] = [
   {
@@ -29,11 +42,26 @@ const routes: RouteRecordRaw[] = [
         path: '',
         name: 'dashboard',
         component: () => import('@/views/DashboardView.vue'),
-        meta: { title: 'Overview' },
+        meta: { title: 'Production Performance' },
+      },
+      { path: 'dashboard', redirect: { name: 'dashboard' } },
+      portal('masterdata/departments', 'departments', 'Department'),
+      portal('masterdata/divisions', 'divisions', 'Division'),
+      portal('masterdata/plant-factories', 'plant-factories', 'Plant / Factory'),
+      portal('masterdata/area-lines', 'area-lines', 'Area / Line'),
+      portal('masterdata/employees', 'employees', 'Employee'),
+      {
+        path: 'masterdata/roles',
+        name: 'masterdata.roles',
+        component: () => import('@/modules/masterdata/views/RolesView.vue'),
+        meta: { title: 'Role', permissions: ['masterdata:read'] },
       },
       {
-        path: 'dashboard',
-        redirect: { name: 'dashboard' },
+        path: 'masterdata/roles/:id',
+        name: 'masterdata.role-detail',
+        component: () => import('@/modules/masterdata/views/PortalCrudView.vue'),
+        props: { resource: 'portal-roles', title: 'Role Detail' },
+        meta: { title: 'Role Detail', permissions: ['masterdata:read'] },
       },
       {
         path: 'masterdata/users',
@@ -42,40 +70,64 @@ const routes: RouteRecordRaw[] = [
         meta: { title: 'Users', permissions: ['users:manage'] },
       },
       {
-        path: 'masterdata/roles',
-        name: 'masterdata.roles',
-        component: () => import('@/modules/masterdata/views/RolesView.vue'),
-        meta: { title: 'Roles', permissions: ['masterdata:read'] },
+        path: 'masterdata/shifts',
+        name: 'masterdata.shifts',
+        component: () => import('@/modules/masterdata/views/ShiftsView.vue'),
+        meta: { title: 'Shift Production', permissions: ['masterdata:read'] },
       },
+      portal('masterdata/shift-details', 'shift-details', 'Shift Detail'),
+      portal('masterdata/shift-detail-categories', 'shift-detail-categories', 'Shift Detail Category'),
+      portal('masterdata/shift-numbers', 'shift-numbers', 'Shift Number'),
+      portal('masterdata/shift-types', 'shift-types', 'Shift Type'),
+      portal('masterdata/calendar-workdays', 'calendar-workdays', 'Calendar Workday'),
       {
         path: 'masterdata/machines',
         name: 'masterdata.machines',
         component: () => import('@/modules/masterdata/views/MachinesView.vue'),
-        meta: { title: 'Machines', permissions: ['masterdata:read'] },
+        meta: { title: 'Machine', permissions: ['masterdata:read'] },
       },
+      {
+        path: 'masterdata/machines/:id/parts',
+        name: 'masterdata.machine-part-detail',
+        component: () => import('@/modules/masterdata/views/PortalCrudView.vue'),
+        props: { resource: 'mapping-mold', title: 'Machine Part Detail' },
+        meta: { title: 'Machine Part Detail', permissions: ['masterdata:read'] },
+      },
+      portal('masterdata/mapping-mold', 'mapping-mold', 'Mapping Mold'),
+      portal('masterdata/dandori', 'dandori', 'Production Setup (Dandori)'),
+      {
+        path: 'masterdata/abnormalities',
+        name: 'masterdata.abnormalities',
+        component: () => import('@/modules/masterdata/views/AbnormalitiesView.vue'),
+        meta: { title: 'Abnormality', permissions: ['masterdata:read'] },
+      },
+      portal('masterdata/defect-area', 'defect-area', 'Defect & Area'),
+      portal('masterdata/suppliers', 'suppliers', 'Supplier'),
+      portal('masterdata/customers', 'customers', 'Customer'),
+      portal('masterdata/material-categories', 'material-categories', 'Material Category'),
       {
         path: 'masterdata/items',
         name: 'masterdata.items',
         component: () => import('@/modules/masterdata/views/ItemsView.vue'),
-        meta: { title: 'Items', permissions: ['masterdata:read'] },
+        meta: { title: 'Material Production', permissions: ['masterdata:read'] },
       },
-      {
-        path: 'masterdata/shifts',
-        name: 'masterdata.shifts',
-        component: () => import('@/modules/masterdata/views/ShiftsView.vue'),
-        meta: { title: 'Shifts', permissions: ['masterdata:read'] },
-      },
+      portal('masterdata/tank-materials', 'tank-materials', 'Tank Material'),
+      portal('masterdata/parts', 'parts', 'Parts'),
+      portal('masterdata/part-materials', 'part-materials', 'Part Materials'),
+      portal('masterdata/part-processes', 'part-processes', 'Part Process'),
+      portal('masterdata/standard-packaging', 'standard-packaging', 'Standard Packaging'),
+      portal('masterdata/part-weights', 'part-weights', 'Standar Berat Part'),
+      portal('masterdata/box-iot-nodes', 'box-iot-nodes', 'Box IoT Node'),
+      portal('masterdata/scales', 'scales', 'Timbangan'),
+      portal('masterdata/printers', 'printers', 'Printer Label'),
+      portal('masterdata/defect-categories', 'defect-categories', 'Defect Category'),
+      portal('masterdata/machine-categories', 'machine-categories', 'Machine Category'),
+      portal('masterdata/uoms', 'uoms', 'UOM'),
       {
         path: 'masterdata/defects',
         name: 'masterdata.defects',
         component: () => import('@/modules/masterdata/views/DefectsView.vue'),
         meta: { title: 'Defects', permissions: ['masterdata:read'] },
-      },
-      {
-        path: 'masterdata/abnormalities',
-        name: 'masterdata.abnormalities',
-        component: () => import('@/modules/masterdata/views/AbnormalitiesView.vue'),
-        meta: { title: 'Abnormalities', permissions: ['masterdata:read'] },
       },
       {
         path: 'masterdata/production-setups',
@@ -87,38 +139,30 @@ const routes: RouteRecordRaw[] = [
         path: 'work-orders',
         name: 'work-orders',
         component: () => import('@/modules/workorder/views/WorkOrdersView.vue'),
-        meta: {
-          title: 'Work Orders',
-          permissions: ['workorder:read'],
-        },
+        meta: { title: 'Work Order Production', permissions: ['workorder:read'] },
       },
       {
         path: 'operator',
         name: 'operator',
         component: () => import('@/modules/operator/views/OperatorLogsView.vue'),
-        meta: {
-          title: 'Operator Playground',
-          permissions: ['production:execute'],
-        },
+        meta: { title: 'Production Operator', permissions: ['production:execute'] },
       },
       {
         path: 'andon',
         name: 'andon',
         component: () => import('@/modules/andon/views/AndonEventsView.vue'),
-        meta: {
-          title: 'Andon Monitoring',
-          permissions: ['andon:view'],
-        },
+        meta: { title: 'Monitor Sinyal DCS', permissions: ['andon:view'] },
       },
       {
         path: 'analytics',
         name: 'analytics',
         component: () => import('@/modules/analytics/views/KpiSnapshotsView.vue'),
-        meta: {
-          title: 'Production Analytics',
-          permissions: ['analytics:view'],
-        },
+        meta: { title: 'Production Performance', permissions: ['analytics:view'] },
       },
+      info('configuration', 'Configuration'),
+      info('audit-trail', 'Audit Trail'),
+      info('guide', 'Guide Book'),
+      info('module-map', 'Peta Modul'),
       {
         path: 'forbidden',
         name: 'forbidden',

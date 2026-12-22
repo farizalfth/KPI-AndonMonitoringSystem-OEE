@@ -11,27 +11,27 @@ import { activeBadge, formatNumber } from './format';
 const auth = useAuthStore();
 
 const columns: TableColumn[] = [
-  { key: 'code', label: 'Code' },
-  { key: 'name', label: 'Name' },
-  { key: 'category', label: 'Category' },
-  { key: 'unit', label: 'Unit' },
+  { key: 'code', label: 'Material Number' },
+  { key: 'name', label: 'Material Name' },
+  { key: 'category', label: 'Material Category' },
+  { key: 'unit', label: 'UOM' },
   { key: 'standardCycleTime', label: 'Standard cycle (s)', align: 'right', cell: (row) => formatNumber(row.standardCycleTime) },
   { key: 'isActive', label: 'Enabled', cell: activeBadge },
 ];
 
 const config: CrudPageProps = {
-  title: 'Items',
-  description: 'Finished goods and components produced on the monitored lines.',
+  title: 'Material Production',
+  description: 'Material production master imported from the portal database.',
   resource: 'items',
   columns,
   defaultSortBy: 'code',
   canWrite: auth.hasPermission(PERMISSIONS.MASTERDATA_WRITE),
-  createLabel: 'New item',
+  createLabel: 'New material production',
   fields: [
-    { key: 'code', label: 'Code', type: 'text', required: true, createOnly: true, placeholder: 'FG-1001' },
-    { key: 'name', label: 'Name', type: 'text', required: true, placeholder: 'Bottle 500ml' },
-    { key: 'category', label: 'Category', type: 'text', placeholder: 'Finished Good' },
-    { key: 'unit', label: 'Unit', type: 'text', required: true, defaultValue: 'PCS', placeholder: 'PCS' },
+    { key: 'code', label: 'Material Number', type: 'text', required: true, createOnly: true, placeholder: 'B028-045225' },
+    { key: 'name', label: 'Material Name', type: 'text', required: true, placeholder: 'MODULE REPAIR T3N' },
+    { key: 'category', label: 'Material Category', type: 'text', placeholder: 'T3N' },
+    { key: 'unit', label: 'UOM', type: 'text', required: true, defaultValue: 'PCS', placeholder: 'PCS' },
     {
       key: 'standardCycleTime',
       label: 'Standard cycle time (seconds)',

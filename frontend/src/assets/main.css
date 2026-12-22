@@ -3,51 +3,165 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --bg: #EEF2F7;
+    --card: #FFFFFF;
+    --panel: #F4F7FB;
+    --ink: #0F1B2D;
+    --sub: #5A6B85;
+    --faint: #64748B;
+    --line: #E3E9F1;
+    --grid: #EAEEF5;
+    --accent: #15803D;
+    --accent-ink: #137333;
+    --accent-soft: rgba(22,163,74,.10);
+    --accent-ring: rgba(22,163,74,.18);
+    --good: #137333;
+    --good-soft: rgba(22,163,74,.12);
+    --bad: #C00000;
+    --bad-soft: #FDE4E4;
+    --warn: #975A16;
+    --warn-soft: #FCEFD6;
+    --shadow: 0 1px 3px rgba(15,27,45,.05);
+    --shadow-lg: 0 14px 34px rgba(15,27,45,.14);
+  }
+
   html,
   body,
   #app {
     height: 100%;
   }
 
+  body {
+    margin: 0;
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button, input, select, textarea { font: inherit; }
+  button { cursor: pointer; }
+
   :focus-visible {
-    @apply outline-none ring-2 ring-brand-500 ring-offset-1;
+    outline: none;
+    box-shadow: 0 0 0 3px var(--accent-ring);
   }
 }
 
 @layer components {
   .card {
-    @apply rounded-lg border border-slate-200 bg-white shadow-card;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    min-width: 0;
   }
 
   .field-label {
-    @apply mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-500;
+    display: block;
+    margin-bottom: 5px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--sub);
+    letter-spacing: .3px;
+    text-transform: uppercase;
   }
 
   .field-input {
-    @apply w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800
-      placeholder:text-slate-400 focus:border-brand-500 focus:ring-1 focus:ring-brand-500
-      disabled:cursor-not-allowed disabled:bg-slate-100;
+    width: 100%;
+    max-width: 100%;
+    border: 1px solid var(--line);
+    background: var(--card);
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-size: 13.5px;
+    color: var(--ink);
+    min-width: 0;
   }
+  .field-input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-ring);
+  }
+  .field-input::placeholder { color: #94a3b8; }
+  .field-input:disabled { cursor: not-allowed; background: #f1f5f9; }
 
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-md px-3 py-2 text-sm font-medium
-      transition-colors disabled:cursor-not-allowed disabled:opacity-60;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 11px;
+    padding: 9px 15px;
+    font-size: 13.5px;
+    font-weight: 700;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--ink);
+    white-space: nowrap;
+    transition: background .15s, border-color .15s, color .15s, filter .15s;
   }
+  .btn:hover { border-color: var(--accent); color: var(--accent-ink); }
+  .btn:disabled { opacity: .55; cursor: not-allowed; }
+  .btn svg { width: 16px; height: 16px; }
 
   .btn-primary {
-    @apply btn bg-brand-600 text-white hover:bg-brand-700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 11px;
+    padding: 9px 15px;
+    font-size: 13.5px;
+    font-weight: 700;
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: #fff;
+    white-space: nowrap;
+    transition: filter .15s;
   }
+  .btn-primary:hover { filter: brightness(.92); color: #fff; }
+  .btn-primary:disabled { opacity: .55; cursor: not-allowed; }
 
   .btn-secondary {
-    @apply btn border border-slate-300 bg-white text-slate-700 hover:bg-slate-50;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 11px;
+    padding: 9px 15px;
+    font-size: 13.5px;
+    font-weight: 700;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--ink);
+    white-space: nowrap;
+    transition: background .15s, border-color .15s, color .15s;
   }
+  .btn-secondary:hover { border-color: var(--accent); color: var(--accent-ink); }
 
   .btn-danger {
-    @apply btn bg-red-600 text-white hover:bg-red-700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 11px;
+    padding: 9px 15px;
+    font-size: 13.5px;
+    font-weight: 700;
+    border: 1px solid #C00000;
+    background: #C00000;
+    color: #fff;
+    white-space: nowrap;
   }
+  .btn-danger:hover { filter: brightness(.92); }
 
   .table-cell {
-    @apply whitespace-nowrap px-4 py-2.5 text-sm text-slate-700;
+    padding: 8px 12px;
+    font-size: 12.5px;
+    color: var(--ink);
+    white-space: nowrap;
   }
 }
 

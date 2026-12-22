@@ -240,13 +240,11 @@ async function confirmDelete(): Promise<void> {
   <section>
     <PageHeader :title="props.title" :description="props.description">
       <template #actions>
-        <div class="relative">
-          <span class="pointer-events-none absolute left-2.5 top-2.5 text-slate-400">
-            <NavIcon name="search" size="h-4 w-4" />
-          </span>
+        <div class="search-wrap">
+          <span class="search-ic"><NavIcon name="search" size="h-4 w-4" /></span>
           <input
             v-model="search"
-            class="field-input w-56 pl-8"
+            class="field-input search-input"
             type="search"
             placeholder="Search…"
             aria-label="Search records"
@@ -326,3 +324,10 @@ async function confirmDelete(): Promise<void> {
     </BaseModal>
   </section>
 </template>
+
+<style scoped>
+.search-wrap { position: relative; }
+.search-ic { position: absolute; left: 10px; top: 10px; color: var(--sub); pointer-events: none; }
+.search-input { width: 240px; padding-left: 34px; }
+@media (max-width: 640px) { .search-input { width: 100%; } .search-wrap { width: 100%; } }
+</style>

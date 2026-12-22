@@ -13,7 +13,7 @@ const auth = useAuthStore();
 const columns: TableColumn[] = [
   { key: 'code', label: 'Code' },
   { key: 'name', label: 'Name' },
-  { key: 'defectType', label: 'Defect type' },
+  { key: 'defectType', label: 'Defect Category' },
   { key: 'description', label: 'Description' },
   { key: 'isActive', label: 'Enabled', cell: activeBadge },
 ];
